@@ -2,7 +2,7 @@
 
 > Plan your month, log spending in seconds and earn real rewards with Verdi, your elephant mate.
 
-Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Free to start, with an optional Vero Plus plan for £4.99 a month.
+Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Free to start, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.
 
 ## Why Vero
 
@@ -24,7 +24,7 @@ Vero makes budgeting fun, stress-free and rewarding.
 ## Pricing
 
 - **Free (£0/month):** AI chat logging, monthly plan and pockets, saving challenges and monthly insights.
-- **Vero Plus (£4.99/month):** Everything in Free, plus automated logging without open banking, the why behind your spending, more challenges, CSV export and custom categories. Billed monthly in the app, cancel anytime.
+- **Vero Plus (£4.99/month):** Everything in Free, plus automated logging without open banking, the why behind your spending, more challenges, CSV export and custom categories. Free trial: 7 days on the monthly plan, 14 days on the yearly plan. Cancel anytime.
 
 Compare plans: https://verofin.uk/plans
 
@@ -32,7 +32,7 @@ Compare plans: https://verofin.uk/plans
 
 **Is my data safe?** Yes. Vero doesn't connect to or access your bank account, and your data stays private.
 
-**Is Vero free?** Yes. Vero is free to use, with an optional Vero Plus plan for £4.99 a month.
+**Is Vero free?** Yes. Vero is free to use, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.
 
 **What can Vero tokens do?** You earn tokens from money challenges and use them to fund Verdi's trips. When he comes back, he brings rewards with him.
 
