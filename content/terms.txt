@@ -56,11 +56,11 @@ You agree to use the Service only for lawful, personal purposes. You must not:
 
  • Use the Service in a way that could harm others or Vero
 
-In addition, in connection with rewards, tokens, referrals, streaks, experience points (“XP”), leaderboards, or any other incentive or gamified feature, you must not:
+In addition, in connection with rewards, tokens, creator codes, streaks, experience points (“XP”), leaderboards, or any other incentive or gamified feature, you must not:
 
- • Create or control more than one account, or use another person’s account, to claim or increase rewards, referral bonuses, tokens, or XP
+ • Create or control more than one account, or use another person’s account, to claim or increase rewards, tokens, XP, or Plus Passes
 
- • Refer yourself, or arrange for others to refer you, in order to obtain a referral bonus or other benefit
+ • Redeem your own creator code, or use or arrange the use of a creator code through false, duplicate or linked accounts, in order to obtain a Plus Pass, a payment or other benefit
 
  • Use false, duplicate, disposable, or another person’s identity, contact details, or device to register, claim rewards, or earn XP
 
@@ -96,15 +96,15 @@ Vero uses behavioural insights, challenges, rewards, and visual feedback to enco
 
  • Should not be relied upon as professional advice
 
-7. Rewards, Tokens & Referral Programme
+7. Rewards, Tokens & Creator Codes
 
-From time to time, Vero may offer rewards, tokens, referral bonuses, or other benefits (together, “Rewards”) as part of the Service. Your participation in any Rewards or referral programme is subject to this section and any additional rules we publish for a specific promotion.
+From time to time, Vero may offer rewards, tokens, Plus Passes (see section 7.11), or other benefits (together, “Rewards”) as part of the Service. Your participation in any Rewards programme is subject to this section and any additional rules we publish for a specific promotion.
 
-7.1 One person, one account. Rewards and referrals are for individual personal use. Each person may hold and benefit from only one account for the purposes of earning, claiming, or redeeming Rewards. Rewards and referral bonuses are not transferable and have no cash value except where we state otherwise.
+7.1 One person, one account. Rewards are for individual personal use. Each person may hold and benefit from only one account for the purposes of earning, claiming, or redeeming Rewards. Rewards are not transferable and have no cash value except where we state otherwise.
 
 7.2 Verification. We may require you to verify your identity, age, contact details, or device before or after you earn, claim, or redeem any Reward. We may decline or reverse a Reward where verification cannot be completed to our reasonable satisfaction.
 
-7.3 Eligibility conditions and misuse. Rewards are made available only where they are earned in accordance with these Terms and the applicable programme rules. Where we reasonably determine that a Reward was not validly earned — including where it results from multiple or linked accounts, self-referral, false or duplicate identities, automated or artificial activity, spending or transaction data that does not reasonably reflect genuine financial activity (including patterns designed to artificially satisfy a challenge or reward condition), or any other breach of section 4 or this section — that Reward is not validly earned and:
+7.3 Eligibility conditions and misuse. Rewards are made available only where they are earned in accordance with these Terms and the applicable programme rules. Where we reasonably determine that a Reward was not validly earned — including where it results from multiple or linked accounts, use of your own creator code, false or duplicate identities, automated or artificial activity, spending or transaction data that does not reasonably reflect genuine financial activity (including patterns designed to artificially satisfy a challenge or reward condition), or any other breach of section 4 or this section — that Reward is not validly earned and:
 
  • We may withhold, delay, or decline Rewards that have not yet been redeemed
 
@@ -116,7 +116,7 @@ From time to time, Vero may offer rewards, tokens, referral bonuses, or other be
 
  • We may remove or suspend any accounts we reasonably identify as part of the same pattern of misuse
 
-7.4 Changing or ending the programme. We may change, suspend, or withdraw any Rewards or referral programme, or restrict a particular user’s access to Rewards, at any time. We may do this separately from, and without affecting, your general access to the rest of the Service.
+7.4 Changing or ending the programme. We may change, suspend, or withdraw any Rewards programme, or restrict a particular user’s access to Rewards, at any time. We may do this separately from, and without affecting, your general access to the rest of the Service.
 
 7.5 Third-party rewards. Some Rewards may be fulfilled by third parties (see section 10). Your use of those Rewards is also subject to the third party’s own terms.
 
@@ -125,6 +125,18 @@ From time to time, Vero may offer rewards, tokens, referral bonuses, or other be
 7.7 Rewards redemption is final. Once tokens have been redeemed for a reward, that redemption is final and non-refundable.
 
 7.8 Redemption limits. Rewards exist to support the money habits you build with Vero, not as an end in themselves. To support that purpose and keep Rewards fair and sustainable, we may limit how many Rewards you can claim within a given period, require a minimum interval between claims, and set different limits for different plans, Rewards or partners. The limits that currently apply to your account will always be shown in the app. We may change them at any time under section 7.4.
+
+7.11 Creator codes and Plus Passes. We may issue codes to creators (“Creator Codes”) to share with their audience. A new user who redeems a valid Creator Code receives free access to Vero Plus for a limited time (a “Plus Pass”). The length of the Plus Pass, usually 30 days, is shown when you enter the code.
+
+7.11.1 Who can redeem. You can redeem a Creator Code only within 7 days of creating your account, and only if you have not had a Vero Plus Subscription before and do not hold a Creator Code yourself. We allow one Plus Pass per person, account, device and email address. Your Plus Pass starts once your email address is verified. To apply these limits, we check the devices and email address linked to your account.
+
+7.11.2 What a Plus Pass is. A Plus Pass is not a Subscription. You are not charged for it, it does not renew, and when it ends your account returns to the Free plan unless you choose to subscribe. It has no cash value and cannot be transferred, exchanged or extended. The benefits of Vero Plus during a Plus Pass are those available at the time and may change.
+
+7.11.3 Limits and withdrawal. A Creator Code may have a limited number of uses or an end date, and we may pause or end it at any time. Pausing or ending a Creator Code does not end Plus Passes already given. We may suspend a Plus Pass that was not validly obtained, under section 7.3. Time lost while a Plus Pass is suspended is not added back.
+
+7.11.4 Creators. Creators may be paid by Vero under separate arrangements agreed with them. Vero gives creators total counts of how many people used their code and how far those people got in the app. We do not tell creators who you are.
+
+7.11.5 Earlier referral programme. The earlier programme that let any user refer others is closed, and its referral codes can no longer be used. Referrals made before it closed will be honoured under the terms that applied to them.
 
 8. Subscription, billing & payments
 
@@ -214,9 +226,9 @@ You may delete your account at any time through the app or by contacting us. We 
 
  • We are required to do so by law
 
-Where we reasonably believe an account is involved in fraud, abuse of Rewards or referrals, or other breaches of these Terms, we may also suspend or terminate any other accounts we reasonably identify as linked to or associated with that account.
+Where we reasonably believe an account is involved in fraud, abuse of Rewards or creator codes, or other breaches of these Terms, we may also suspend or terminate any other accounts we reasonably identify as linked to or associated with that account.
 
-We may suspend or withdraw your access to Rewards, the referral programme, or specific features separately from, and without, suspending or terminating your whole account.
+We may suspend or withdraw your access to Rewards, creator codes, or specific features separately from, and without, suspending or terminating your whole account.
 
 Upon termination, your access to the Service will end. To cancel your account, email vero.fincorp@gmail.com with your primary email address.
 
