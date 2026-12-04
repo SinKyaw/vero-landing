@@ -2,7 +2,7 @@
 
 > Vero is the gamified budgeting app for Gen Z. Log spending in seconds without open banking, plan your month and earn real rewards with Verdi.
 
-Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Vero is free to use, with an optional Vero Plus plan for £4.99 a month.
+Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Vero is free to use, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.
 
 ## Product
 
