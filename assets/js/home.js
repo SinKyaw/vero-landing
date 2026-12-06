@@ -102,6 +102,49 @@
     });
   }
 
+  /* ── Savings calculator (rates + defaults live in savings.js) ── */
+  const calcForm = $('[data-calc]');
+  const S = window.veroSavings;
+  if (calcForm && S) {
+    const { DEFAULTS, compute, gbp } = S;
+    const out = (key) => $(`[data-calc-out="${key}"]`, calcForm);
+    const ranges = $$('input[type="range"]', calcForm);
+
+    // Start from the shared defaults, so the page loads on the headline figure
+    calcForm.elements.plan.value = DEFAULTS.plan;
+    calcForm.elements.pay.value = DEFAULTS.pay;
+    calcForm.elements.groceries.value = DEFAULTS.groceries;
+    calcForm.elements.eatingOut.value = DEFAULTS.eatingOut;
+    calcForm.elements.challenge.checked = DEFAULTS.challenge;
+
+    const update = () => {
+      const f = calcForm.elements;
+      const input = {
+        plan: f.plan.value,
+        pay: f.pay.value,
+        groceries: +f.groceries.value,
+        eatingOut: +f.eatingOut.value,
+        challenge: f.challenge.checked,
+      };
+      const r = compute(input);
+      ranges.forEach((el) => {
+        const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+        el.style.setProperty('--fill', `${pct}%`);
+        $(`[data-calc-val="${el.name}"]`, calcForm).textContent = `£${el.value} / wk`;
+      });
+      out('total').textContent = gbp(r.total);
+      out('groceries').textContent = gbp(r.groceries);
+      out('eatingOut').textContent = gbp(r.eatingOut);
+      out('challenge').textContent = gbp(r.challenge);
+      out('tagline').textContent = input.challenge
+        ? `Save ${gbp(S.CHALLENGE)} with the 52-week challenge and earn ${gbp(r.rewards)} back on groceries and eating out. Without giving up the things you love.`
+        : `Earn ${gbp(r.rewards)} back a year on groceries and eating out. Without giving up the things you love.`;
+    };
+    calcForm.addEventListener('input', update);
+    calcForm.addEventListener('change', update);
+    update();
+  }
+
   /* ── Motion layer ── */
   if (!motion) return;
   const { gsap } = window.vero;

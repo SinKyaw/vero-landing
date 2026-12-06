@@ -2,14 +2,15 @@
 
 > Vero is the gamified budgeting app for Gen Z. Log spending in seconds without open banking, plan your month and earn real rewards with Verdi.
 
-Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Vero is free to use, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.
+Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does not connect to or access your bank account. Vero is free to use, with an optional Vero Plus plan for £4.99 a month (or £4.15/month billed yearly). Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.
 
 ## Product
 
-- [Home](https://verofin.uk/): What Vero does, how it works, and answers to common questions about data safety, tokens and rewards
-- [How Vero works](https://verofin.uk/#how-it-works): Know what's safe to spend every day, log spending your way in seconds, and turn good habits into tokens you spend on Verdi's trips for real rewards
+- [Home](https://verofin.uk/): What Vero does, how it works, answers to common questions about data safety, tokens and rewards, and a savings calculator
+- [How Vero works](https://verofin.uk/#how-it-works): Budget stress-free, log expenses in seconds, take on challenges for XP and tokens, and spend tokens on Verdi's trips for real rewards
 - [Pricing](https://verofin.uk/#pricing): Vero Free and Vero Plus at a glance
-- [Plans](https://verofin.uk/plans): Compare Vero Free and Vero Plus. Start free, then upgrade for automated logging, deeper insights and more challenges
+- [Savings calculator](https://verofin.uk/#savings-calculator): Estimate a year of rewards on groceries and eating out, plus the 52-week challenge
+- [Plans](https://verofin.uk/plans): Compare Vero Free and Vero Plus feature by feature: budgeting, logging, insights, rewards, customisation and export
 - [Meet Verdi](https://verofin.uk/verdi-companion): Verdi is a little elephant who grows as your money habits do. Earn tokens, fund his trips and collect rewards
 
 ## Budget management
@@ -42,7 +43,7 @@ Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does no
 
 ## Company
 
-- [About us](https://verofin.uk/about-us): Vero was built by five Gen Z founders who think our generation's money problem is about behaviour, not knowledge
+- [About us](https://verofin.uk/about-us): Built by Gen Z founders who lived the problem: Vero started at the University of Bristol, and is designed around behaviour, not willpower
 - [Blog](https://verofin.uk/blog): Money habits, budgeting tips, product news and life with Verdi, from the Vero team
 - [Feedback](https://verofin.uk/feedback): Share ideas, report issues and see what the Vero community is asking for
 

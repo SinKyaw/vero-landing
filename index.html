@@ -10,9 +10,9 @@
     content="Vero is the gamified budgeting app for Gen Z. Log spending in seconds without open banking, plan your month and earn real rewards with Verdi." />
   <meta name="theme-color" content="#E7FDFB" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vero – Build good money habits that stick" />
+  <meta property="og:title" content="Vero – Build better money habits stress-free" />
   <meta property="og:description"
-    content="Plan your month, log spending in seconds and earn real rewards with Verdi, your elephant mate." />
+    content="Save £1,728 a year through Vero's challenges and rewards. Without giving up the things you love." />
   <link rel="canonical" href="https://verofin.uk/" />
   <meta property="og:url" content="https://verofin.uk/" />
   <meta property="og:site_name" content="Vero" />
@@ -23,9 +23,9 @@
   <meta property="og:image:alt"
     content="Verdi the elephant next to the Vero logo and the line Build money habits that stick" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vero – Build good money habits that stick" />
+  <meta name="twitter:title" content="Vero – Build better money habits stress-free" />
   <meta name="twitter:description"
-    content="Plan your month, log spending in seconds and earn real rewards with Verdi, your elephant mate." />
+    content="Save £1,728 a year through Vero's challenges and rewards. Without giving up the things you love." />
   <meta name="twitter:image" content="https://verofin.uk/assets/og-image.png" />
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -51,6 +51,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/savings.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/home.js" defer></script>
   <!-- The FAQPage node must match the visible FAQ (#faq) word for word. Edit both together.
@@ -103,7 +104,7 @@
         "name": "Vero: Gamified Budgeting App, No Open Banking Needed",
         "isPartOf": { "@id": "https://verofin.uk/#website" },
         "about": { "@id": "https://verofin.uk/#organization" },
-        "dateModified": "2026-11-23",
+        "dateModified": "2026-12-06",
         "inLanguage": "en-GB"
       },
       {
@@ -111,14 +112,14 @@
         "@id": "https://verofin.uk/#faq",
         "isPartOf": { "@id": "https://verofin.uk/#webpage" },
         "mainEntity": [
-          { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vero doesn't connect to or access your bank account, and your data stays private." } },
-          { "@type": "Question", "name": "Is Vero free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vero is free to use, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan." } },
-          { "@type": "Question", "name": "What can Vero tokens do?", "acceptedAnswer": { "@type": "Answer", "text": "You earn tokens from money challenges and use them to fund Verdi's trips. When he comes back, he brings rewards with him." } },
-          { "@type": "Question", "name": "Do rewards encourage spending?", "acceptedAnswer": { "@type": "Answer", "text": "No. You earn tokens for tracking, sticking to your budget and finishing challenges. Spending more never earns you more." } },
-          { "@type": "Question", "name": "How do I redeem rewards?", "acceptedAnswer": { "@type": "Answer", "text": "When Verdi brings back a reward, open it in the app and follow the steps to claim your discount at the partner brand." } },
-          { "@type": "Question", "name": "How does auto-tracking work without open banking?", "acceptedAnswer": { "@type": "Answer", "text": "Automated logging (on Vero Plus) reads your payment notifications, so it works while notifications are on. On iPhone you set it up once in Shortcuts; on Android you allow it in the Vero app. You can also type or speak what you spent." } },
-          { "@type": "Question", "name": "Can Vero help me save money?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your monthly plan, pockets, money challenges and spending reflections help you spend on purpose and cut what you don't need." } },
-          { "@type": "Question", "name": "Who is Verdi?", "acceptedAnswer": { "@type": "Answer", "text": "Verdi is your elephant mate in the app. He cheers you on, goes on trips funded by your tokens and comes back with rewards. <a href=\"https://verofin.uk/verdi-companion\">Meet Verdi</a>." } }
+          { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Vero never connects to your bank account or asks for your bank login. We never sell your data. You can read how we look after it in our <a href=\"https://verofin.uk/privacy-policy\">Privacy Policy</a>." } },
+          { "@type": "Question", "name": "Is Vero free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vero is free to download, with no card needed. Vero Plus is optional: £4.99 a month, or £4.15/month billed yearly. It starts with a free trial (7 days monthly, 14 days yearly), and you can cancel anytime." } },
+          { "@type": "Question", "name": "What can Vero tokens do?", "acceptedAnswer": { "@type": "Answer", "text": "You earn tokens from money challenges and use them to send Verdi on a trip. When he comes back, he brings rewards: discounts from brands you shop at." } },
+          { "@type": "Question", "name": "Do rewards encourage spending?", "acceptedAnswer": { "@type": "Answer", "text": "No. You earn tokens for tracking, sticking to your budget and finishing challenges, so spending more never earns you more. Rewards are discounts, so they only make things you'd buy anyway cheaper. Verdi's piggy bank shows every saving, so you learn that even small discounts add up." } },
+          { "@type": "Question", "name": "How do I redeem rewards?", "acceptedAnswer": { "@type": "Answer", "text": "When Verdi gets back, open his trunk. Inside you'll find one-time promo codes from our brand partners to paste in at checkout, and discounted gift cards from Spendstream, our partner. Pay by card or bank transfer, and the pre-paid balance lands in your inbox." } },
+          { "@type": "Question", "name": "How does auto-logging work without connecting my bank?", "acceptedAnswer": { "@type": "Answer", "text": "Auto-logging reads your payment notifications, so it works while notifications are on. On iPhone you set it up once in Shortcuts. On Android you allow it in the Vero app. Free includes 10 auto-logs a month, and Vero Plus is unlimited. You can also type or speak what you spent." } },
+          { "@type": "Question", "name": "Who is Verdi?", "acceptedAnswer": { "@type": "Answer", "text": "Verdi is your elephant habit mate in the app. He cheers you on, goes on trips funded by your tokens and comes back with rewards. <a href=\"https://verofin.uk/verdi-companion\">Meet Verdi</a>." } },
+          { "@type": "Question", "name": "Can Vero help me save money?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our 52-week challenge helps you put away £1,378 of your own money a year. On top of that, you earn rewards back, and the amount depends on your usual spending. Say you spend £50 a week on groceries and £65 eating out through Vero Plus gift cards, paying by bank. You could earn about £350 a year back. That's £1,728 in total! And that's not counting fashion, entertainment, beauty, travel and more. Enter your own spending in the calculator below to see what you could save." } }
         ]
       }
     ]
@@ -254,29 +255,33 @@
 
       <div class="wrap hero__inner">
         <h1 class="hero__title h-display" id="hero-title">
-          <span class="line"><span class="line__in">Build good money</span></span>
-          <span class="line"><span class="line__in">habits that <span class="mark"><span class="mark__bg"></span><span
-                  class="mark__txt">stick</span></span>.</span></span>
+          <span class="line"><span class="line__in">Build better money</span></span>
+          <span class="line"><span class="line__in">habits <span class="mark"><span class="mark__bg"></span><span
+                  class="mark__txt">stress-free</span></span></span></span>
         </h1>
-        <p class="hero__lede lede" data-hero-in>Plan your month, log spending in seconds and earn real rewards with
-          Verdi, your elephant mate.</p>
-        <div class="hero__cta" data-hero-in>
-          <a class="app-btn app-btn--xl js-download-choice" href="#download-options">
-            <span class="app-btn__face"><span class="app-btn__surface">Get Vero free<svg aria-hidden="true">
-                  <use href="#i-arrow" />
-                </svg></span></span>
+        <p class="hero__lede lede" data-hero-in>Save <span data-savings="total">£1,728</span><a class="fn-ref"
+            href="#savings-note" aria-label="See how we worked this out">*</a> a year through Vero's challenges and
+          rewards. Without giving up the things you love.</p>
+        <div class="hero__cta store-row" data-hero-in>
+          <a class="store-badge" href="https://apps.apple.com/gb/app/vero/id6759962937" target="_blank"
+            rel="noopener noreferrer">
+            <img src="assets/appstore-download.png" alt="Download on the App Store" width="150" height="50" />
+          </a>
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.suparat.verofinance"
+            target="_blank" rel="noopener noreferrer">
+            <img src="assets/google-play-download-cropped.png" alt="Get it on Google Play" width="168" height="50" />
           </a>
         </div>
         <ul class="trust" data-hero-in>
           <li><svg aria-hidden="true">
               <use href="#i-check" />
-            </svg>Free to start</li>
+            </svg>Free to all</li>
           <li><svg aria-hidden="true">
               <use href="#i-check" />
-            </svg>No bank login</li>
+            </svg>No bank sync</li>
           <li><svg aria-hidden="true">
               <use href="#i-check" />
-            </svg>iOS &amp; Android</li>
+            </svg>Unlock more with <b class="trust__plus">Plus</b></li>
         </ul>
       </div>
 
@@ -326,9 +331,9 @@
       <div class="wrap">
         <header class="section-head section-head--center" data-reveal>
           <span class="eyebrow">Why Vero</span>
-          <h2 class="h2" id="why-title">Vero makes budgeting <mark class="marker">fun</mark>, stress-free and rewarding
-          </h2>
-          <p class="lede">Plan, track, reflect and save with an elephant mate who rewards every step forward.</p>
+          <h2 class="h2" id="why-title">Vero makes budgeting <mark class="marker">fun</mark>, sticky and rewarding</h2>
+          <p class="lede">Know what's safe to spend, hit your savings goals, stop impulse buying. With an elephant mate
+            who treats you for every win.</p>
         </header>
 
         <div class="why__grid">
@@ -336,20 +341,22 @@
             <li class="why-card" data-why-card>
               <span class="icon-badge icon-badge--art"><img src="assets/home/why-challenges.webp" alt="" width="240" height="240"
                   loading="lazy" /></span>
-              <h3>Money challenges that build better habits</h3>
-              <p>Challenges that help you save more and stick to good money habits.</p>
+              <h3>Challenges and leaderboard</h3>
+              <p>Build a tracking streak, take on challenges, climb the leaderboard.</p>
+            </li>
+            <li class="why-card" data-why-card>
+              <span class="icon-badge icon-badge--art"><img src="assets/home/why-rewards.webp" alt="" width="240" height="240"
+                  loading="lazy" /></span>
+              <h3>Rewards from elephant mate</h3>
+              <p>Your good money habits fund Verdi's journeys. He brings back discounts from brands you love.</p>
             </li>
             <li class="why-card" data-why-card>
               <span class="icon-badge icon-badge--art"><img src="assets/home/why-saving.webp" alt="" width="240" height="240"
                   loading="lazy" /></span>
-              <h3>Save £1,000+ extra a year</h3>
-              <p>Our saving challenges help you keep more of your money.</p>
-            </li>
-            <li class="why-card" data-why-card>
-              <span class="icon-badge icon-badge--art"><img src="assets/home/why-tracking.webp" alt="" width="240" height="240"
-                  loading="lazy" /></span>
-              <h3>Seamless tracking</h3>
-              <p>Auto-tracking, typing or voice logging. Your spending, logged your way.</p>
+              <h3>Save <span data-savings="total">£1,728</span><a class="fn-ref" href="#savings-note"
+                  aria-label="See how we worked this out">*</a> extra a year</h3>
+              <p>Small wins add up. Save at least <span data-savings="total">£1,728</span> through Vero's money
+                challenges and real rewards.</p>
             </li>
           </ul>
 
@@ -373,22 +380,22 @@
 
           <ul class="why__col why__col--r">
             <li class="why-card" data-why-card>
-              <span class="icon-badge icon-badge--art"><img src="assets/home/why-reflect.webp" alt="" width="240" height="240"
-                  loading="lazy" /></span>
-              <h3>Know why you spent</h3>
-              <p>Reflect on each spend as a need, want or impulse and see what's behind your habits.</p>
-            </li>
-            <li class="why-card" data-why-card>
               <span class="icon-badge icon-badge--art"><img src="assets/home/why-pockets.webp" alt="" width="240" height="240"
                   loading="lazy" /></span>
-              <h3>Manage money your way</h3>
-              <p>A flexible way to plan, set money aside and know exactly where you stand.</p>
+              <h3>A wallet you'll want to open</h3>
+              <p>Set budgets, goals and pockets. Then make it your safe space with quirky stickers and palettes.</p>
             </li>
             <li class="why-card" data-why-card>
-              <span class="icon-badge icon-badge--art"><img src="assets/home/why-rewards.webp" alt="" width="240" height="240"
+              <span class="icon-badge icon-badge--art"><img src="assets/home/why-tracking.webp" alt="" width="240" height="240"
                   loading="lazy" /></span>
-              <h3>A companion who rewards you</h3>
-              <p>Earn rewards from Verdi: pre-paid, discounted gift cards from brands you love.</p>
+              <h3>Track expenses in seconds</h3>
+              <p>AI chat, voice logging or auto-tracking with Plus. No bank sync needed.</p>
+            </li>
+            <li class="why-card" data-why-card>
+              <span class="icon-badge icon-badge--art"><img src="assets/home/why-reflect.webp" alt="" width="240" height="240"
+                  loading="lazy" /></span>
+              <h3>Spot the impulse</h3>
+              <p>Tag each spend as a need, want or impulse and finally see the why behind your spending.</p>
             </li>
           </ul>
         </div>
@@ -437,40 +444,40 @@
       <div class="wrap">
         <header class="section-head section-head--split" data-reveal>
           <div>
-            <span class="eyebrow">How it works</span>
-            <h2 class="h2" id="how-title">How Vero works</h2>
+            <span class="eyebrow">How Vero works</span>
+            <h2 class="h2" id="how-title">4 steps to better money habits</h2>
           </div>
-          <p class="lede">From planning your month to sending Verdi on a trip, in four simple steps.</p>
+          <p class="lede">Tap, drag and play with each step to see it in action.</p>
         </header>
 
         <div class="steps" role="tablist" aria-label="How Vero works, step by step" data-tabs>
           <button class="step-tab" type="button" role="tab" id="tab-plan" aria-selected="true"
             aria-controls="panel-plan" tabindex="0">
-            <span class="step-tab__top"><span class="step-tab__num">Step 01</span><span class="step-tab__tag">Monthly
-                plan</span></span>
-            <span class="step-tab__title">Plan your month</span>
-            <span class="step-tab__sub">Pockets and a safe-to-spend number.</span>
+            <span class="step-tab__top"><span class="step-tab__num">Step 01</span><span
+                class="step-tab__tag">Budgeting</span></span>
+            <span class="step-tab__title">Budget stress-free</span>
+            <span class="step-tab__sub">Make Vero wallet your safe space.</span>
           </button>
           <button class="step-tab" type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log"
             tabindex="-1">
             <span class="step-tab__top"><span class="step-tab__num">Step 02</span><span
                 class="step-tab__tag">Tracking</span></span>
-            <span class="step-tab__title">Log your expenses</span>
-            <span class="step-tab__sub">Type it, say it, or let it log itself.</span>
+            <span class="step-tab__title">Log expenses</span>
+            <span class="step-tab__sub">Type it, say it, let it log itself.</span>
           </button>
           <button class="step-tab" type="button" role="tab" id="tab-earn" aria-selected="false"
             aria-controls="panel-earn" tabindex="-1">
             <span class="step-tab__top"><span class="step-tab__num">Step 03</span><span
                 class="step-tab__tag">Challenges</span></span>
-            <span class="step-tab__title">Earn tokens</span>
-            <span class="step-tab__sub">Finish money challenges to earn.</span>
+            <span class="step-tab__title">Take on challenges</span>
+            <span class="step-tab__sub">Every challenge earns you XP and tokens.</span>
           </button>
           <button class="step-tab" type="button" role="tab" id="tab-trip" aria-selected="false"
             aria-controls="panel-trip" tabindex="-1">
             <span class="step-tab__top"><span class="step-tab__num">Step 04</span><span
                 class="step-tab__tag">Rewards</span></span>
-            <span class="step-tab__title">Send Verdi on a trip</span>
-            <span class="step-tab__sub">He comes back with rewards.</span>
+            <span class="step-tab__title">Earn real rewards</span>
+            <span class="step-tab__sub">Verdi travels and brings you discounts back.</span>
           </button>
         </div>
 
@@ -478,15 +485,14 @@
           <!-- 01 -->
           <div class="step-panel is-active" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" tabindex="0">
             <div class="step-panel__copy">
-              <p class="step-panel__kicker"><span class="num">01</span><span>Plan your month</span></p>
-              <h3 class="h3">Know what's safe to spend, every day</h3>
-              <p>Set a monthly plan that matches your payday and put money aside in pockets for rent and bills. Vero
-                shows you what's safe to spend every day.</p>
+              <p class="step-panel__kicker"><span class="num">01</span><span>Budget stress-free</span></p>
+              <h3 class="h3">Always know what's safe to spend</h3>
+              <p>Plan your month, and make this wallet yours, so looking at your money stops feeling scary.</p>
               <ul class="ticks ticks--grid">
-                <li>A plan that matches your payday</li>
-                <li>Pockets for rent, bills and fun</li>
-                <li>A daily safe-to-spend number</li>
-                <li>Goals for the things you want</li>
+                <li>Custom plans</li>
+                <li>Bill reminders</li>
+                <li>Pockets and goals</li>
+                <li>Stickers and colours</li>
               </ul>
               <a class="step-panel__link" href="/budget-management">How budget management works<svg aria-hidden="true">
                   <use href="#i-arrow" />
@@ -507,17 +513,16 @@
           <div class="step-panel" role="tabpanel" id="panel-log" aria-labelledby="tab-log" tabindex="0">
             <div class="step-panel__copy">
               <p class="step-panel__kicker"><span class="num">02</span><span>Log your expenses</span></p>
-              <h3 class="h3">Log spending your way, in seconds</h3>
-              <p>Several ways to track: auto-tracking, typing or voice logging. You choose, and you see your spending as
-                it happens.</p>
+              <h3 class="h3">Track spending your way, in seconds</h3>
+              <p>Tell Verdi what you spent and get on with your day. AI sorts the categories for you.</p>
               <ul class="ticks ticks--grid">
-                <li>Text Verdi like a friend</li>
-                <li>Voice logging on the go</li>
-                <li>Auto-tracking with Vero Plus</li>
-                <li>Tag it: need, want or impulse</li>
+                <li>Chat to Verdi</li>
+                <li>Voice logging</li>
+                <li>Auto-tracking with Plus</li>
+                <li>No bank sync</li>
               </ul>
               <button class="app-btn app-btn--white app-btn--lg" type="button" data-next-tab>
-                <span class="app-btn__face"><span class="app-btn__surface">Next: earn tokens<svg aria-hidden="true">
+                <span class="app-btn__face"><span class="app-btn__surface">Next: take on challenges<svg aria-hidden="true">
                       <use href="#i-arrow" />
                     </svg></span></span>
               </button>
@@ -530,18 +535,17 @@
           <!-- 03 -->
           <div class="step-panel" role="tabpanel" id="panel-earn" aria-labelledby="tab-earn" tabindex="0">
             <div class="step-panel__copy">
-              <p class="step-panel__kicker"><span class="num">03</span><span>Earn tokens</span></p>
-              <h3 class="h3">Turn good habits into tokens</h3>
-              <p>Check your wallet, stick to your budget and compete with friends. Every money challenge you complete
-                earns tokens.</p>
+              <p class="step-panel__kicker"><span class="num">03</span><span>Take on challenges</span></p>
+              <h3 class="h3">Track, reflect, save, repeat</h3>
+              <p>Daily and weekly challenges earn you tokens, with friendly competition on the side.</p>
               <ul class="ticks ticks--grid">
-                <li>Daily and weekly challenges</li>
-                <li>XP, streaks and tokens</li>
-                <li>Weekly leagues with friends</li>
-                <li>Levels from easy to bold</li>
+                <li>Money challenges</li>
+                <li>Tracking streaks</li>
+                <li>Weekly leagues</li>
+                <li>XP and tokens</li>
               </ul>
               <button class="app-btn app-btn--white app-btn--lg" type="button" data-next-tab>
-                <span class="app-btn__face"><span class="app-btn__surface">Next: send Verdi on a trip<svg
+                <span class="app-btn__face"><span class="app-btn__surface">Next: earn real rewards<svg
                       aria-hidden="true">
                       <use href="#i-arrow" />
                     </svg></span></span>
@@ -555,15 +559,14 @@
           <!-- 04 -->
           <div class="step-panel" role="tabpanel" id="panel-trip" aria-labelledby="tab-trip" tabindex="0">
             <div class="step-panel__copy">
-              <p class="step-panel__kicker"><span class="num">04</span><span>Send Verdi on a trip</span></p>
-              <h3 class="h3">Spend tokens on trips, get real rewards</h3>
-              <p>Use your tokens to fund Verdi's trip. He comes back with rewards from brands you already use, plus the
-                odd surprise gift.</p>
+              <p class="step-panel__kicker"><span class="num">04</span><span>Earn real rewards</span></p>
+              <h3 class="h3">Spend tokens to send Verdi on a trip</h3>
+              <p>He brings back discounts from brands you already shop at, so your savings grow in more ways than one.</p>
               <ul class="ticks ticks--grid">
-                <li>Fund trips with your tokens</li>
                 <li>Discounted gift cards</li>
-                <li>Surprise gifts along the way</li>
-                <li>Rewards for control, not spending</li>
+                <li>Brand partner promo codes</li>
+                <li>Unexpected surprises</li>
+                <li>Piggy bank of every saving</li>
               </ul>
               <a class="app-btn app-btn--lg js-download-choice" href="#download-options">
                 <span class="app-btn__face"><span class="app-btn__surface">Get Vero free<svg aria-hidden="true">
@@ -585,39 +588,53 @@
       <div class="wrap">
         <header class="section-head section-head--center" data-reveal>
           <span class="eyebrow">Early users</span>
-          <h2 class="h2" id="voices-title">What the herd says</h2>
-          <p class="lede">Early users on what changed when budgeting started to feel like a game.</p>
+          <h2 class="h2" id="voices-title">What the Vero herd says</h2>
+          <p class="lede">In their own words: what changed once budgeting stopped feeling like a chore.</p>
         </header>
-        <ul class="voices__list" data-stagger>
+        <ul class="voices__list voices__list--4" data-stagger>
           <li class="voice" data-tilt>
             <figure>
-              <img class="voice__art voice__art--persona" src="assets/home/voice-anna.webp" alt="" width="300" height="328" loading="lazy" />
+              <img class="voice__art" src="assets/home/st-finish.webp" alt="" width="187" height="175" loading="lazy" />
               <span class="voice__mark" aria-hidden="true">“</span>
-              <blockquote>It's so much easier than spreadsheets — I just message a cute elephant.</blockquote>
-              <figcaption><span class="voice__avatar" aria-hidden="true">A</span><span><b>Anna</b><small>Age 24 · Early
-                    user</small></span></figcaption>
+              <blockquote>Budgeting with ADHD always felt impossible, until Vero. Seeing my tokens stack up, with a reward
+                waiting, gets me to actually do it.</blockquote>
+              <figcaption><span class="voice__avatar" aria-hidden="true">T</span><span><b>Tina</b><small>Age 26 · NHS
+                    Nurse</small></span></figcaption>
             </figure>
           </li>
           <li class="voice voice--mint" data-tilt>
             <figure>
-              <img class="voice__art voice__art--persona" src="assets/home/voice-elly.webp" alt="" width="300" height="328" loading="lazy" />
+              <img class="voice__art voice__art--persona" src="assets/home/voice-anna.webp" alt="" width="300" height="328" loading="lazy" />
               <span class="voice__mark" aria-hidden="true">“</span>
-              <blockquote>Rewards actually help me save more.</blockquote>
-              <figcaption><span class="voice__avatar" aria-hidden="true">E</span><span><b>Elly</b><small>Age 25 · Early
-                    user</small></span></figcaption>
+              <blockquote>I used to avoid my bank balance. Now I check it regularly, thanks to the ‘Check budget’ challenge
+                and the cute elephant who doesn't judge.</blockquote>
+              <figcaption><span class="voice__avatar" aria-hidden="true">A</span><span><b>Anna</b><small>Age 21 ·
+                    Student</small></span></figcaption>
             </figure>
           </li>
           <li class="voice" data-tilt>
             <figure>
+              <img class="voice__art voice__art--persona" src="assets/home/voice-elly.webp" alt="" width="300" height="328" loading="lazy" />
+              <span class="voice__mark" aria-hidden="true">“</span>
+              <blockquote>Vero's rewards save me at least what I pay for the subscription, just on groceries and going out.
+                It's a no-brainer.</blockquote>
+              <figcaption><span class="voice__avatar" aria-hidden="true">E</span><span><b>Ellie</b><small>Age 24 · Vero
+                    Plus subscriber</small></span></figcaption>
+            </figure>
+          </li>
+          <li class="voice voice--mint" data-tilt>
+            <figure>
               <img class="voice__art voice__art--persona" src="assets/home/voice-arvin.webp" alt="" width="300" height="328"
                 loading="lazy" />
               <span class="voice__mark" aria-hidden="true">“</span>
-              <blockquote>It feels like a game — that's why I stick with it.</blockquote>
-              <figcaption><span class="voice__avatar" aria-hidden="true">A</span><span><b>Arvin</b><small>Age 21 · Early
-                    user</small></span></figcaption>
+              <blockquote>I love how easy and flexible budgeting is with Vero. The founders interviewed me, then shaped the
+                wallet around my feedback.</blockquote>
+              <figcaption><span class="voice__avatar" aria-hidden="true">A</span><span><b>Arvin</b><small>Age 25 · First
+                    jobber</small></span></figcaption>
             </figure>
           </li>
         </ul>
+        <p class="voices__note" data-reveal>Names changed to protect privacy.</p>
       </div>
     </section>
 
@@ -627,7 +644,7 @@
         <header class="section-head section-head--center" data-reveal>
           <span class="eyebrow">Pricing</span>
           <h2 class="h2" id="pricing-title">Start free. Upgrade when you're ready.</h2>
-          <p class="lede">Building the habit is free. Vero Plus does more of the work for you.</p>
+          <p class="lede">Building the habit is free. Vero Plus makes it smoother and more rewarding.</p>
         </header>
 
         <div class="plans" data-stagger>
@@ -636,8 +653,10 @@
             <p class="plan__price"><span class="plan__amt">£0</span><span class="plan__per">/ month</span></p>
             <p class="plan__qual">Free to download. No card needed.</p>
             <ul class="ticks plan__ticks">
+              <li>Unlimited budgeting: monthly plan and pockets</li>
               <li>AI chat logging</li>
-              <li>Monthly plan and pockets</li>
+              <li>Auto-logging, 10 a month</li>
+              <li>Rewards from Verdi's trips</li>
               <li>Saving challenges and monthly insights</li>
             </ul>
             <a class="app-btn app-btn--white app-btn--lg app-btn--block js-download-choice" href="#download-options">
@@ -656,15 +675,16 @@
                 </svg>Everything in Free, plus</span>
             </div>
             <p class="plan__price"><span class="plan__amt">£4.99</span><span class="plan__per">/ month</span></p>
-            <p class="plan__qual">Free for 7 days on monthly, or 14 days on yearly. Cancel anytime.</p>
+            <p class="plan__qual">Less than a coffee a week, or £4.15 / month billed yearly.</p>
             <ul class="ticks plan__ticks">
-              <li>Automated logging, no open banking</li>
-              <li>The why behind your spending</li>
-              <li>More challenges, CSV export and custom categories</li>
+              <li>Unlimited auto-logging, no bank sync needed</li>
+              <li>More than 2x free rates</li>
+              <li>Advanced insights: the why behind your spending</li>
+              <li>CSV export</li>
             </ul>
             <a class="app-btn app-btn--exclusive app-btn--lg app-btn--block js-download-choice"
               href="#download-options">
-              <span class="app-btn__face"><span class="app-btn__surface">Get Vero Plus<svg aria-hidden="true">
+              <span class="app-btn__face"><span class="app-btn__surface">Try Plus free for 7 days<svg aria-hidden="true">
                     <use href="#i-arrow" />
                   </svg></span></span>
             </a>
@@ -672,7 +692,7 @@
         </div>
         <div class="pricing__cta" data-reveal>
           <a class="app-btn app-btn--white app-btn--lg" href="/plans">
-            <span class="app-btn__face"><span class="app-btn__surface">Compare all plans<svg aria-hidden="true">
+            <span class="app-btn__face"><span class="app-btn__surface">Compare in detail<svg aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg></span></span>
           </a>
@@ -693,106 +713,186 @@
             loading="lazy" />
           <p class="faq__contact">Still stuck? Email <a href="mailto:vero.fincorp@gmail.com">vero.fincorp@gmail.com</a>
           </p>
-          <p class="faq__updated">Last updated: <time datetime="2026-11-23">23 November 2026</time></p>
+          <p class="faq__updated">Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
         </div>
 
         <div class="faq__list" data-accordion data-stagger>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">Is my
-                data safe?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">Is my data safe?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
               <div class="faq-item__inner">
-                <p>Yes. Vero doesn't connect to or access your bank account, and your data stays private.</p>
+                <p>Vero never connects to your bank account or asks for your bank login. We never sell your data. You can read how we look after it in our <a href="/privacy-policy">Privacy Policy</a>.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Is
-                Vero free?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Is Vero free?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
               <div class="faq-item__inner">
-                <p>Yes. Vero is free to use, with an optional Vero Plus plan for £4.99 a month. Vero Plus starts with a free trial: 7 days on the monthly plan, or 14 days on the yearly plan.</p>
+                <p>Yes. Vero is free to download, with no card needed. Vero Plus is optional: £4.99 a month, or £4.15/month billed yearly. It starts with a free trial (7 days monthly, 14 days yearly), and you can cancel anytime.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">What
-                can Vero tokens do?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">What can Vero tokens do?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
               <div class="faq-item__inner">
-                <p>You earn tokens from money challenges and use them to fund Verdi's trips. When he comes back, he
-                  brings rewards with him.</p>
+                <p>You earn tokens from money challenges and use them to send Verdi on a trip. When he comes back, he brings rewards: discounts from brands you shop at.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">Do
-                rewards encourage spending?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">Do rewards encourage spending?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
               <div class="faq-item__inner">
-                <p>No. You earn tokens for tracking, sticking to your budget and finishing challenges. Spending more
-                  never earns you more.</p>
+                <p>No. You earn tokens for tracking, sticking to your budget and finishing challenges, so spending more never earns you more. Rewards are discounts, so they only make things you'd buy anyway cheaper. Verdi's piggy bank shows every saving, so you learn that even small discounts add up.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">How
-                do I redeem rewards?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">How do I redeem rewards?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
               <div class="faq-item__inner">
-                <p>When Verdi brings back a reward, open it in the app and follow the steps to claim your discount at
-                  the partner brand.</p>
+                <p>When Verdi gets back, open his trunk. Inside you'll find one-time promo codes from our brand partners to paste in at checkout, and discounted gift cards from Spendstream, our partner. Pay by card or bank transfer, and the pre-paid balance lands in your inbox.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">How
-                does auto-tracking work without open banking?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">How does auto-logging work without connecting my bank?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a6" role="region" aria-labelledby="faq-q6">
               <div class="faq-item__inner">
-                <p>Automated logging (on Vero Plus) reads your payment notifications, so it works while notifications
-                  are on. On iPhone you set it up once in Shortcuts; on Android you allow it in the Vero app. You can
-                  also type or speak what you spent.</p>
+                <p>Auto-logging reads your payment notifications, so it works while notifications are on. On iPhone you set it up once in Shortcuts. On Android you allow it in the Vero app. Free includes 10 auto-logs a month, and Vero Plus is unlimited. You can also type or speak what you spent.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">Can
-                Vero help me save money?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">Who is Verdi?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a7" role="region" aria-labelledby="faq-q7">
               <div class="faq-item__inner">
-                <p>Yes. Your monthly plan, pockets, money challenges and spending reflections help you spend on purpose
-                  and cut what you don't need.</p>
+                <p>Verdi is your elephant habit mate in the app. He cheers you on, goes on trips funded by your tokens and comes back with rewards. <a href="/verdi-companion">Meet Verdi</a>.</p>
               </div>
             </div>
           </div>
           <div class="faq-item">
-            <h3><button class="faq-item__q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">Who
-                is Verdi?<span class="faq-item__icon" aria-hidden="true"><svg>
+            <h3><button class="faq-item__q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">Can Vero help me save money?<span class="faq-item__icon" aria-hidden="true"><svg>
                     <use href="#i-plus" />
                   </svg></span></button></h3>
             <div class="faq-item__a" id="faq-a8" role="region" aria-labelledby="faq-q8">
               <div class="faq-item__inner">
-                <p>Verdi is your elephant mate in the app. He cheers you on, goes on trips funded by your tokens and
-                  comes back with rewards. <a href="/verdi-companion">Meet Verdi</a>.</p>
+                <p>Yes. Our 52-week challenge helps you put away <span data-savings="challenge">£1,378</span> of your own money a year. On top of that, you earn rewards back, and the amount depends on your usual spending. Say you spend <span data-savings="groceriesWeekly">£50</span> a week on groceries and <span data-savings="eatingOutWeekly">£65</span> eating out through Vero Plus gift cards, paying by bank. You could earn about <span data-savings="rewards">£350</span> a year back. That's <span data-savings="total">£1,728</span> in total! And that's not counting fashion, entertainment, beauty, travel and more.</p>
+                <p>Enter your own spending in the <a href="#savings-calculator">calculator below</a> to see what you could save.</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ── Savings calculator ──
+         Numbers come from assets/js/savings.js (rates, defaults). The static values below are the
+         defaults, for readers without JS; `npm run check:savings` keeps them in step. -->
+    <section class="calc" id="savings-calculator" aria-labelledby="calc-title">
+      <div class="calc__mood" aria-hidden="true">
+        <div class="bg-grid"></div>
+      </div>
+      <div class="wrap">
+        <header class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Savings calculator</span>
+          <h2 class="h2" id="calc-title">See what <mark class="marker">you</mark> could save</h2>
+          <p class="lede">Move the sliders to match your week.</p>
+        </header>
+
+        <form class="calc__grid" data-calc data-reveal onsubmit="return false">
+          <div class="calc__controls">
+            <div class="calc__segs">
+              <fieldset class="seg">
+                <legend class="sr-only">Plan</legend>
+                <label><input type="radio" name="plan" value="plus" checked /><span>Vero Plus</span></label>
+                <label><input type="radio" name="plan" value="free" /><span>Free</span></label>
+              </fieldset>
+              <fieldset class="seg">
+                <legend class="sr-only">How you pay for gift cards</legend>
+                <label><input type="radio" name="pay" value="card" /><span>Pay by card</span></label>
+                <label><input type="radio" name="pay" value="bank" checked /><span>Pay by bank</span></label>
+              </fieldset>
+            </div>
+
+            <div class="calc-row">
+              <img class="calc-row__art" src="assets/home/cat-basket.webp" alt="" width="94" height="91" loading="lazy" />
+              <div class="calc-row__head">
+                <label class="calc-row__label" for="calc-groceries">Groceries</label>
+                <output class="calc-row__val" for="calc-groceries" data-calc-val="groceries">£50 / wk</output>
+              </div>
+              <p class="calc-row__hint">ALDI, Asda, Tesco, Sainsbury's, Morrisons, Waitrose, Iceland, Farmfoods</p>
+              <input class="range" type="range" id="calc-groceries" name="groceries" min="0" max="250" step="5" value="50" />
+            </div>
+
+            <div class="calc-row">
+              <img class="calc-row__art" src="assets/home/cat-coffee.webp" alt="" width="89" height="85" loading="lazy" />
+              <div class="calc-row__head">
+                <label class="calc-row__label" for="calc-eating-out">Eating out</label>
+                <output class="calc-row__val" for="calc-eating-out" data-calc-val="eatingOut">£65 / wk</output>
+              </div>
+              <p class="calc-row__hint">Casual dining, fast food and dining cards (26 brands)</p>
+              <input class="range" type="range" id="calc-eating-out" name="eatingOut" min="0" max="150" step="5" value="65" />
+            </div>
+
+            <div class="calc-row calc-row--challenge">
+              <img class="calc-row__art" src="assets/home/streak.webp" alt="" width="182" height="154" loading="lazy" />
+              <div class="calc-row__head">
+                <span class="calc-row__label" id="calc-challenge-label">52-week challenge</span>
+                <span class="calc-row__val"><span data-savings="challenge">£1,378</span> / yr</span>
+              </div>
+              <p class="calc-row__hint">£1 in week 1, £2 in week 2 … £52 in week 52. Your own money.</p>
+              <label class="switch">
+                <input type="checkbox" role="switch" name="challenge" checked aria-describedby="calc-challenge-label" />
+                <span class="switch__track" aria-hidden="true"></span>
+                <span>Include in total</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc__result">
+            <div class="calc__result-mood" aria-hidden="true">
+              <div class="bg-grid"></div>
+            </div>
+            <img class="calc__verdi" src="assets/home/verdi-tokens.webp" alt="" width="720" height="632" loading="lazy" />
+            <p class="calc__kicker">You could save about</p>
+            <p class="calc__total" aria-live="polite"><span data-calc-out="total">£1,728</span><small> a year</small></p>
+            <dl class="calc__split">
+              <div><dt>Groceries rewards</dt><dd data-calc-out="groceries">£58</dd></div>
+              <div><dt>Eating out rewards</dt><dd data-calc-out="eatingOut">£292</dd></div>
+              <div><dt>52-week challenge</dt><dd data-calc-out="challenge">£1,378</dd></div>
+            </dl>
+            <p class="calc__tagline" data-calc-out="tagline">Save £1,378 with the 52-week challenge and earn £350 back on
+              groceries and eating out. Without giving up the things you love.</p>
+            <a class="app-btn app-btn--lg app-btn--block js-download-choice" href="#download-options">
+              <span class="app-btn__face"><span class="app-btn__surface">Start saving with Vero<svg aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg></span></span>
+            </a>
+          </div>
+        </form>
+
+        <p class="calc__note" id="savings-note" data-reveal>* Based on Vero Plus, paying by bank,
+          <span data-savings="groceriesWeekly">£50</span> a week on groceries and
+          <span data-savings="eatingOutWeekly">£65</span> a week eating out, plus the 52-week challenge. Includes
+          <span data-savings="challenge">£1,378</span> of your own money. Before the
+          <span data-savings="plusPrice">£4.99</span>/month Plus subscription. Rewards vary by brand.</p>
       </div>
     </section>
 

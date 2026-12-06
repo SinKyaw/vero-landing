@@ -233,6 +233,33 @@
     });
   }
 
+  /* ── Card sliders: prev/next scroll one card; buttons disable at the ends ── */
+  $$('[data-slider]').forEach((track) => {
+    const nav = $(`[data-slider-nav="${track.id}"]`);
+    if (!nav) return;
+    const prev = $('[data-slider-prev]', nav);
+    const next = $('[data-slider-next]', nav);
+    const step = () => {
+      const card = track.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
   /* ── Motion layer ── */
   if (!motion) {
     root.classList.remove('js-anim');
