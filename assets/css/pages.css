@@ -400,18 +400,49 @@
 .post-card__date { color: var(--ink-muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .post-card__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; line-height: 1.2; letter-spacing: 0; text-wrap: balance; }
 .post-card:hover .post-card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-/* Blog list pagination */
-.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(40px, 5vw, 64px); flex-wrap: wrap; }
-.pager__list { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.pager__num,
-.pager__step { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out); }
-.pager__step svg { width: 16px; height: 16px; }
-.pager__step--next svg { order: 1; }
-a.pager__num:hover,
-a.pager__step:hover { border-color: #C3E1DC; background: #F2FAF8; }
-.pager__num[aria-current="page"] { border-color: var(--vero-secondary); background: var(--vero-secondary); color: #fff; }
-.pager__step[aria-disabled="true"] { opacity: 0.4; }
-@media (max-width: 767px) { .pager__step span { display: none; } .pager__step { padding: 0; } }
+.post-card[hidden] { display: none; }
+
+/* Blog switch tabs: one pill track, the selected topic in the primary AppButton palette
+   (same family as the home calculator's segments). Scrolls sideways on small screens. */
+.blog-tabs {
+  justify-self: center;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: var(--r-2xl);
+  background: var(--vero-mint-100);
+  scrollbar-width: none;
+}
+.blog-tabs[hidden] { display: none; }
+.blog-tabs::-webkit-scrollbar { display: none; }
+.blog-tabs__tab {
+  flex: none;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--r-xl);
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.blog-tabs__tab:hover { color: var(--ink); }
+.blog-tabs__tab[aria-pressed="true"] {
+  background: linear-gradient(to bottom right, #5AC7BC, #5DD5C8 50%, #70EADD);
+  box-shadow: 0 3px 0 #4FB6AB;
+  color: var(--vero-deep-teal);
+}
+.blog-tabs__tab:focus-visible { outline: 3px solid var(--vero-deep-teal); outline-offset: 2px; }
+.blog-more { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 64px); }
+.blog-more[hidden] { display: none; }
 .post-card__excerpt { display: -webkit-box; overflow: hidden; color: var(--ink-muted); font-size: 0.95rem; line-height: 1.55; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
 @keyframes rise-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }

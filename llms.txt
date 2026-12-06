@@ -27,7 +27,7 @@ Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does no
 
 ## Guides
 
-- [All guides](https://verofin.uk/guides): Plain-English budgeting guides and fair app comparisons from the Vero team
+- [Blog](https://verofin.uk/blog): Every guide, app comparison and blog post, filterable by topic (Budgeting, Comparison, Using Vero and more)
 - [Compare apps](https://verofin.uk/compare): Every comparison and round-up in one place
 - [Best budgeting apps without open banking](https://verofin.uk/best-budgeting-apps-without-open-banking): Vero, Goodbudget, YNAB, Spendee, Fudget and a spreadsheet compared for UK users
 - [Is open banking safe?](https://verofin.uk/is-open-banking-safe): What a budgeting app can and can't see, UK rules, and how to switch off access

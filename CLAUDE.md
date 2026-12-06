@@ -22,7 +22,9 @@ large changes. Workspace rules: `../CLAUDE.md`.
 - **Nav and footer are copied into every HTML file**, plus `api/_lib/template.html` (the blog
   shell). A nav/footer change means editing all of them. Grep to find each copy.
 - **Blog** (`/blog`, `/blog/:slug`, `/sitemap.xml`) = Vercel functions in `api/` that fetch the
-  vero-backend public blog API and return full HTML. Posts are written in vero-admin, not here.
+  vero-backend public blog API and return full HTML. `/blog` is also the guides hub (`/guides`
+  301s there): it merges the posts with the static guides in `api/_lib/guides.js` and shows switch
+  tabs by topic (`TOPICS` there maps a post's category to a tab; `assets/js/blog.js` filters). Posts are written in vero-admin, not here.
   A new editor block needs a renderer in `api/_lib/serialize.js`, or it renders as plain text.
   Keep the `{{HEAD}}`/`{{HERO}}` placeholders in `template.html`. A merge once replaced them with
   static markup and broke every post's title and canonical.
@@ -35,8 +37,8 @@ large changes. Workspace rules: `../CLAUDE.md`.
 
 1. Unique `<title>`, meta description, canonical (`https://verofin.uk/<clean-path>`, apex, no
    `.html`), og/twitter tags, JSON-LD where the siblings have it.
-2. Add it to `STATIC_PATHS` in `api/sitemap.js`, to `llms.txt`, and to its hub (`/guides`,
-   `/compare`, `/budget-management`).
+2. Add it to `STATIC_PATHS` in `api/sitemap.js`, to `llms.txt`, and to its hub (`/blog` via
+   `GUIDES` in `api/_lib/guides.js`, `/compare`, `/budget-management`).
 3. Internal links use clean URLs (`/about-us`, never `about-us.html`).
 4. Competitor prices or features: link a source and show a "checked on" date. When re-checking,
    update both the visible date and `dateModified` in the JSON-LD.
