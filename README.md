@@ -113,7 +113,8 @@ This project is provided as‑is. Feel free to use it as a reference or template
 
 Evergreen guides and comparisons are plain static HTML, served with clean URLs:
 
-- `guides.html` → `/guides` (hub)
+- `/blog` is the hub: the static guides are listed in `api/_lib/guides.js` and shown next to the
+  blog posts, with switch tabs by topic. `/guides` 301-redirects to `/blog`.
 - `compare.html` → `/compare` (hub for the `/vs/` alternatives and round-ups; linked from every footer)
 - `best-budgeting-apps-without-open-banking.html`, `is-open-banking-safe.html`,
   `gamified-budgeting-apps.html`, `how-to-budget-on-your-first-salary.html`, `how-to-budget-with-monzo-pots.html`
@@ -121,15 +122,15 @@ Evergreen guides and comparisons are plain static HTML, served with clean URLs:
 - `budget-management.html` → `/budget-management` (hub) and `budget-management/*.html` → `/budget-management/pockets` etc.:
   how Vero's budget management works (accounts, pockets, groups, goals, plans, bills and IOUs, sharing,
   Manage and Dashboard). One storyline (Mia) with shared numbers across every page; linked from every
-  footer, the home page's "Plan your month" step and `/guides`. Illustrations are in
+  footer, the home page's "Plan your month" step and `/blog`. Illustrations are in
   `assets/budget-management/`; their source is `vero+/blogs/assets/_src-budget-management/` (`render.sh`).
 
 They reuse the blog's reading layout (`pages.css` + `assets/js/post.js` for the progress bar and
 "On this page"), plus `assets/css/guides.css` (tables, callouts, illustrations) and
 `assets/js/guides.js`, which plays each illustration **once** when it scrolls into view (nothing loops).
 
-When you add or rename one: add it to `STATIC_PATHS` in `api/sitemap.js`, to `llms.txt`, and to the
-hub. Every competitor price or feature must link to a source and carry a "checked on" date; update
+When you add or rename one: add it to `STATIC_PATHS` in `api/sitemap.js`, to `llms.txt`, and to
+`GUIDES` in `api/_lib/guides.js` (the `/blog` hub). Every competitor price or feature must link to a source and carry a "checked on" date; update
 both the visible date and `dateModified` in the JSON-LD when you re-check.
 
 ## Blog

@@ -5,6 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { escapeHtml, renderPost } from './serialize.js';
+import { TOPICS } from './guides.js';
 
 export const SITE_URL = 'https://verofin.uk';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/og-default.png`;
@@ -49,14 +50,22 @@ const headTags = ({ title, description, url, image, type = 'website', noindex = 
 const heroTitle = (text) =>
   `        <h1 class="h-display page-hero__title" id="page-title"><span class="line"><span class="line__in">${escapeHtml(text)}</span></span></h1>`;
 
-const card = (p) => {
-  const media = p.coverImageUrl
-    ? `<img src="${escapeHtml(p.coverImageUrl)}" alt="${escapeHtml(p.coverImageAlt)}"${p.coverWidth && p.coverHeight ? ` width="${p.coverWidth}" height="${p.coverHeight}"` : ''} loading="lazy" decoding="async" />`
+/**
+ * One card. A post from vero-admin, or (with `href`) a static guide from guides.js.
+ * `topic` is the switch-tab id it belongs to on /blog.
+ */
+const card = (p, topic = '') => {
+  const href = p.href || `/blog/${p.slug}`;
+  const img = p.image ? { src: p.image.src, alt: '', width: p.image.width, height: p.image.height } : p.coverImageUrl ? { src: p.coverImageUrl, alt: p.coverImageAlt, width: p.coverWidth, height: p.coverHeight } : null;
+  const media = img
+    ? `<img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}"${img.width && img.height ? ` width="${img.width}" height="${img.height}"` : ''} loading="lazy" decoding="async" />`
     : '<img src="/assets/home/verdi-peek.webp" alt="" width="440" height="270" loading="lazy" />';
-  return `<a class="post-card" href="/blog/${escapeHtml(p.slug)}">
-  <span class="post-card__media${p.coverImageUrl ? '' : ' post-card__media--empty'}">${media}</span>
+  const date = p.date || p.publishedAt;
+  const meta = p.kind ? escapeHtml(p.kind) : `${p.readMinutes} min read`;
+  return `<a class="post-card" href="${escapeHtml(href)}"${topic ? ` data-topic="${topic}"` : ''}>
+  <span class="post-card__media${img && !p.image?.art ? '' : ' post-card__media--empty'}">${media}</span>
   <span class="post-card__body">
-    <span class="post-card__date">${fmtDate(p.publishedAt)} · ${p.readMinutes} min read</span>
+    <span class="post-card__date">${fmtDate(date)} · ${meta}</span>
     <span class="post-card__title">${escapeHtml(p.title)}</span>
     ${p.excerpt ? `<span class="post-card__excerpt">${escapeHtml(p.excerpt)}</span>` : ''}
   </span>
@@ -64,61 +73,90 @@ const card = (p) => {
 };
 
 // ── /blog ────────────────────────────────────────────────────────────────
+// Posts from vero-admin and the static guides (guides.js) in one grid, newest first, with
+// switch tabs by topic. Everything is in the HTML; assets/js/blog.js filters it and shows it
+// a screenful at a time. Without JS every card shows and the tabs stay hidden.
 
-export const POSTS_PER_PAGE = 10;
+const slugify = (text) =>
+  String(text).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-const pageHref = (n) => (n === 1 ? '/blog' : `/blog?page=${n}`);
-
-/** Prev / numbered pages / next. Nothing when everything fits on one page. */
-const pagination = (page, totalPages) => {
-  if (totalPages <= 1) return '';
-  const arrow = (n, label, icon, rel, cls) =>
-    n >= 1 && n <= totalPages
-      ? `<a class="pager__step ${cls}" href="${pageHref(n)}" rel="${rel}">${icon}<span>${label}</span></a>`
-      : `<span class="pager__step ${cls}" aria-disabled="true">${icon}<span>${label}</span></span>`;
-  const numbers = Array.from({ length: totalPages }, (_, i) => i + 1)
-    .map((n) =>
-      n === page
-        ? `<li><span class="pager__num" aria-current="page">${n}</span></li>`
-        : `<li><a class="pager__num" href="${pageHref(n)}" aria-label="Page ${n}">${n}</a></li>`
-    )
-    .join('');
-  return `        <nav class="pager" aria-label="Blog pages">
-          ${arrow(page - 1, 'Newer', '<svg aria-hidden="true"><use href="#i-back" /></svg>', 'prev', 'pager__step--prev')}
-          <ol class="pager__list">${numbers}</ol>
-          ${arrow(page + 1, 'Older', '<svg aria-hidden="true"><use href="#i-arrow" /></svg>', 'next', 'pager__step--next')}
-        </nav>`;
+/** Which tab a post's category belongs to. Unknown categories make their own tab. */
+const topicFor = (category, extra) => {
+  if (!category) return '';
+  const key = category.trim().toLowerCase();
+  const known = TOPICS.find((t) => t.categories.includes(key));
+  if (known) return known.id;
+  const id = slugify(category);
+  if (!id) return '';
+  if (!TOPICS.some((t) => t.id === id) && !extra.has(id)) extra.set(id, category.trim());
+  return id;
 };
 
-export const indexPage = (posts, { page = 1, totalPages = 1 } = {}) => {
-  const url = `${SITE_URL}${pageHref(page)}`;
-  const title = page > 1 ? `Blog – Page ${page} – Vero` : 'Blog – Vero';
-  const description = 'Money habits, budgeting tips, product news and life with Verdi, from the Vero team.';
-  const content = posts.length
-    ? `        <div class="blog-grid">\n${posts.map((p) => card(p)).join('\n')}\n        </div>\n${pagination(page, totalPages)}`
+const tabs = (used, extra) => {
+  const list = [
+    ...TOPICS.filter((t) => used.has(t.id)).map((t) => ({ id: t.id, label: t.label })),
+    ...[...extra].filter(([id]) => used.has(id)).map(([id, label]) => ({ id, label })),
+  ];
+  if (!list.length) return '';
+  const button = (id, label, pressed) =>
+    `<button class="blog-tabs__tab" type="button" data-topic-tab="${id}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
+  return `        <div class="blog-tabs" role="group" aria-label="Filter by topic" data-blog-tabs hidden>
+          ${[button('all', 'All', true), ...list.map((t) => button(t.id, t.label, false))].join('\n          ')}
+        </div>`;
+};
+
+export const indexPage = (posts, { guides = [] } = {}) => {
+  const url = `${SITE_URL}/blog`;
+  const title = 'Blog: Budgeting Guides, App Comparisons and Stories – Vero';
+  const description = 'Plain-English budgeting guides, fair app comparisons, money habits and product news, from the Vero team.';
+
+  const extra = new Map();
+  const items = [
+    ...posts.map((p) => ({ p, topic: topicFor(p.category, extra), at: p.publishedAt })),
+    ...guides.map((g) => ({ p: g, topic: g.topic, at: g.date })),
+  ].sort((a, b) => new Date(b.at) - new Date(a.at));
+  const used = new Set(items.map((i) => i.topic).filter(Boolean));
+
+  const content = items.length
+    ? `        <div class="blog-grid" data-blog-grid>\n${items.map((i) => card(i.p, i.topic)).join('\n')}\n        </div>
+        <div class="blog-more" data-blog-more hidden><button class="app-btn app-btn--white" type="button"><span class="app-btn__face"><span class="app-btn__surface">Show more</span></span></button></div>`
     : `        <div class="blog-grid"><div class="blog-state"><img src="/assets/home/verdi-peek.webp" alt="" width="440" height="270" /><h2>Stories are on the way</h2><p>Check back soon.</p></div></div>`;
+
   return fill({
+    htmlClass: 'is-blog-index',
     head: headTags({
       title,
       description,
       url,
       extra: [
-        page > 1 ? `  <link rel="prev" href="${SITE_URL}${pageHref(page - 1)}" />` : null,
-        page < totalPages ? `  <link rel="next" href="${SITE_URL}${pageHref(page + 1)}" />` : null,
         jsonLd({
           '@context': 'https://schema.org',
           '@type': 'Blog',
           name: 'The Vero blog',
           url,
+          description,
+          inLanguage: 'en-GB',
           publisher: { '@type': 'Organization', name: 'Vero', url: `${SITE_URL}/` },
+        }),
+        jsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+          ],
         }),
       ],
     }),
+    scripts: '  <script src="/assets/js/blog.js" defer></script>\n',
     hero: [
-      '        <span class="eyebrow" data-page-in>Our blog</span>',
-      heroTitle('The latest stories about Vero'),
-      '        <p class="lede" data-page-in>Money habits, product news and life with Verdi.</p>',
-    ].join('\n'),
+      '        <span class="eyebrow" data-page-in>Blog</span>',
+      `        <h1 class="h-display page-hero__title" id="page-title"><span class="line"><span class="line__in">Money guides,</span></span><span class="line"><span class="line__in"><span class="marker">no jargon</span></span></span></h1>`,
+      '        <p class="lede" data-page-in>Budgeting guides, fair app comparisons and life with Verdi.</p>',
+      tabs(used, extra),
+    ]
+      .filter(Boolean)
+      .join('\n'),
     content,
   });
 };

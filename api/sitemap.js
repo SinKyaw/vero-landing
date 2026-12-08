@@ -7,8 +7,7 @@ import { escapeHtml } from './_lib/serialize.js';
 /** Indexable static pages. The noindex app/ pages and the retired affiliate page are left out. */
 const STATIC_PATHS = [
   '/', '/about-us', '/plans', '/verdi-companion', '/feedback', '/blog', '/privacy-policy', '/terms',
-  // Static guides and comparisons (guides.html, vs/*.html and the guide pages at the root)
-  '/guides',
+  // Static guides and comparisons (vs/*.html and the guide pages at the root). /blog is their hub.
   '/compare',
   '/best-budgeting-apps-without-open-banking',
   '/is-open-banking-safe',
