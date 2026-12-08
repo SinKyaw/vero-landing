@@ -54,6 +54,7 @@
   <script src="assets/js/savings.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/how-demos.js" defer></script>
   <!-- The FAQPage node must match the visible FAQ (#faq) word for word. Edit both together.
        Bump WebPage.dateModified and the "Last updated" line under the FAQ when page content changes. -->
   <script type="application/ld+json">
@@ -202,6 +203,14 @@
       </symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24">
         <path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L19.5 9M19.5 4.5V9H15M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15M4.5 19.5V15H9"
+          fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-contactless" viewBox="0 0 24 24">
+        <path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a9 9 0 0 1 0 12M15 3.5a13 13 0 0 1 0 17" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" />
       </symbol>
     </defs>
   </svg>
@@ -504,9 +513,48 @@
                     </svg></span></span>
               </button>
             </div>
-            <div class="step-visual step-visual--shot">
-              <img class="step-visual__shot" src="assets/home/how-step-plan.webp"
-                alt="Vero home screen showing £426.58 safe to spend, with Rent and Daily pockets" width="1200" height="1066" loading="lazy" />
+            <div class="step-visual step-visual--demo" data-demo="wallet" role="group" aria-label="Try it: decorate your wallet">
+              <div class="bg-grid" aria-hidden="true"></div>
+              <p class="demo__prompt" data-demo-prompt aria-live="polite"><span data-text>Drag a sticker onto your wallet</span></p>
+              <button class="demo__again" type="button" data-demo-reset aria-label="Start again" hidden><svg aria-hidden="true">
+                  <use href="#i-refresh" />
+                </svg></button>
+              <div class="wd">
+                <div class="wd__art">
+                  <span class="wd__card" style="--c:#98C5F4;--top:0%;--rot:2.5deg"></span>
+                  <span class="wd__card" style="--c:#FDBBB9;--top:6%;--rot:-2deg"></span>
+                  <span class="wd__card" style="--c:#FFE8B1;--top:12%;--rot:1.5deg"></span>
+                  <div class="wd__face" data-wallet-face style="--wc:#33A798">
+                    <span class="wd__pouch" aria-hidden="true"></span>
+                    <img class="wd__logo" src="assets/home/sticker-vero.webp" alt="" width="315" height="139" />
+                    <b class="wd__amt">£426.58</b>
+                    <span class="wd__lbl">Yours to spend</span>
+                    <div class="wd__stuck" data-stuck></div>
+                  </div>
+                </div>
+                <div class="wd__swatches" role="radiogroup" aria-label="Wallet colour">
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="true" aria-label="Teal" style="--c:#33A798"></button>
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="false" aria-label="Blue" style="--c:#2D7FF9"></button>
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="false" aria-label="Purple" style="--c:#8E4EC6"></button>
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="false" aria-label="Pink" style="--c:#E54666"></button>
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="false" aria-label="Orange" style="--c:#F0803C"></button>
+                  <button class="wd__swatch" type="button" role="radio" aria-checked="false" aria-label="Charcoal" style="--c:#2B3440"></button>
+                </div>
+                <ul class="wd__tray" aria-label="Stickers">
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="25" style="--rot:-6deg" aria-label="Add the Verdi sticker"><img
+                        src="assets/home/sticker-verdi.webp" alt="" width="226" height="143" draggable="false" /></button></li>
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="17" style="--rot:5deg" aria-label="Add the cat sticker"><img
+                        src="assets/home/sticker-cat.webp" alt="" width="178" height="200" draggable="false" /></button></li>
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="24" style="--rot:-4deg" aria-label="Add the coffee sticker"><img
+                        src="assets/home/sticker-coffee.webp" alt="" width="300" height="161" draggable="false" /></button></li>
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="19" style="--rot:7deg" aria-label="Add the star sticker"><img
+                        src="assets/home/sticker-star.webp" alt="" width="152" height="145" draggable="false" /></button></li>
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="13" style="--rot:-8deg" aria-label="Add the rock sticker"><img
+                        src="assets/home/sticker-rock.webp" alt="" width="76" height="106" draggable="false" /></button></li>
+                  <li><button class="wd__sticker" type="button" data-sticker data-size="19" style="--rot:4deg" aria-label="Add the bun sticker"><img
+                        src="assets/home/sticker-bun.webp" alt="" width="247" height="200" draggable="false" /></button></li>
+                </ul>
+              </div>
             </div>
           </div>
           <!-- 02 -->
@@ -527,9 +575,49 @@
                     </svg></span></span>
               </button>
             </div>
-            <div class="step-visual step-visual--shot">
-              <img class="step-visual__shot" src="assets/home/how-step-log.webp"
-                alt="Vero voice logging screen asking “Tell me what you spent”, with Verdi on his phone" width="1200" height="1066" loading="lazy" />
+            <div class="step-visual step-visual--demo" data-demo="log" role="group" aria-label="Try it: auto-logging">
+              <div class="bg-grid" aria-hidden="true"></div>
+              <p class="demo__prompt" data-demo-prompt aria-live="polite"><span data-text>Pay as usual</span><span class="demo__plus"><svg
+                    aria-hidden="true">
+                    <use href="#i-sparkle" />
+                  </svg>Plus</span></p>
+              <button class="demo__again" type="button" data-demo-reset aria-label="Start again" hidden><svg aria-hidden="true">
+                  <use href="#i-refresh" />
+                </svg></button>
+              <div class="phone demo__phone demo__phone--pay" aria-hidden="true" data-pay-phone>
+                <div class="phone__screen s s-lock">
+                  <span class="phone__island"></span>
+                  <div class="s-status"><b></b><span class="s-status__r"><i></i><i></i><i></i></span></div>
+                  <div class="s-lock__clock"><small>Tuesday 8 December</small><b>9:41</b></div>
+                  <div class="s-notes">
+                    <div class="s-note" data-note="bank">
+                      <span class="s-note__ico s-note__ico--bank"><svg>
+                          <use href="#i-wallet" />
+                        </svg></span>
+                      <span class="s-note__body"><span class="s-note__top"><b>Your bank</b><small>now</small></span><span>You paid £4.50 to Corner Café</span></span>
+                    </div>
+                    <div class="s-note" data-note="vero">
+                      <img class="s-note__ico" src="assets/home/app-icon-sm.webp" alt="" width="96" height="96" />
+                      <span class="s-note__body"><span class="s-note__top"><b>Vero</b><span class="s-plus">Plus</span><small>now</small></span><span>Logged −£4.50 · Coffee</span><span
+                          class="s-note__meta">£58.20 left in Daily</span><span class="s-note__tag" data-mood-tag></span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pay" data-pay aria-hidden="true">
+                <span class="pay__screen"><small>Corner Café</small><b data-pay-amt>£4.50</b></span>
+                <span class="pay__tap"><i class="pay__ring"></i><svg>
+                    <use href="#i-contactless" />
+                  </svg></span>
+              </div>
+              <div class="mood" data-mood hidden>
+                <p class="mood__q"><img src="assets/home/verdi-winks.webp" alt="" width="300" height="292" />How did it feel?</p>
+                <div class="mood__chips">
+                  <button class="mood__chip" type="button" data-mood-pick="need" aria-pressed="false">Need</button>
+                  <button class="mood__chip" type="button" data-mood-pick="want" aria-pressed="false">Want</button>
+                  <button class="mood__chip" type="button" data-mood-pick="impulse" aria-pressed="false">Impulse</button>
+                </div>
+              </div>
             </div>
           </div>
           <!-- 03 -->
@@ -551,9 +639,59 @@
                     </svg></span></span>
               </button>
             </div>
-            <div class="step-visual step-visual--shot">
-              <img class="step-visual__shot" src="assets/home/how-step-earn.webp"
-                alt="Vero Challenges screen with daily challenges, XP and tokens, and Verdi holding a token" width="1200" height="1066" loading="lazy" />
+            <div class="step-visual step-visual--demo" data-demo="earn" role="group" aria-label="Try it: claim challenge tokens">
+              <div class="bg-grid" aria-hidden="true"></div>
+              <p class="demo__prompt" data-demo-prompt aria-live="polite"><span data-text>Claim your tokens</span></p>
+              <button class="demo__again" type="button" data-demo-reset aria-label="Start again" hidden><svg aria-hidden="true">
+                  <use href="#i-refresh" />
+                </svg></button>
+              <div class="phone demo__phone">
+                <div class="phone__screen s s--mint">
+                  <span class="phone__island"></span>
+                  <div class="s-status" aria-hidden="true"><b>9:41</b><span class="s-status__r"><i></i><i></i><i></i></span></div>
+                  <div class="s-head s-head--stack">
+                    <span><b class="s-title">Vero Challenges</b><small class="s-sub">Earn XP &amp; tokens for every smart move</small></span>
+                    <span class="s-pills"><span class="s-pill"><img src="assets/home/xp.webp" alt="" width="162" height="153" /><b
+                          data-xp>40</b><span class="sr-only">XP</span></span><span class="s-pill" data-token-pill><img
+                          src="assets/home/token.webp" alt="" width="240" height="238" /><b data-tokens>20</b><span
+                          class="sr-only">tokens</span></span></span>
+                  </div>
+                  <p class="s-sec">Daily challenges <span data-claimed>0 of 3</span></p>
+                  <div class="s-cl">
+                    <button class="s-ch" type="button" data-claim>
+                      <span class="s-ch__art"><img src="assets/home/envelope.webp" alt="" width="184" height="213" /></span>
+                      <span class="s-ch__txt"><b>Check your budget</b><span class="s-ch__rw"><span class="s-rw s-rw--tok"><img
+                              src="assets/home/token.webp" alt="" width="240" height="238" />+10</span><span class="s-rw s-rw--xp"><img
+                              src="assets/home/xp.webp" alt="" width="162" height="153" />+10</span></span></span>
+                      <span class="s-ch__go">Claim</span>
+                      <span class="s-tick" aria-hidden="true"><svg>
+                          <use href="#i-check" />
+                        </svg></span>
+                    </button>
+                    <button class="s-ch" type="button" data-claim>
+                      <span class="s-ch__art"><img src="assets/home/cat-calendar.webp" alt="" width="87" height="85" /></span>
+                      <span class="s-ch__txt"><b>Track daily money</b><span class="s-ch__rw"><span class="s-rw s-rw--tok"><img
+                              src="assets/home/token.webp" alt="" width="240" height="238" />+10</span><span class="s-rw s-rw--xp"><img
+                              src="assets/home/xp.webp" alt="" width="162" height="153" />+10</span></span></span>
+                      <span class="s-ch__go">Claim</span>
+                      <span class="s-tick" aria-hidden="true"><svg>
+                          <use href="#i-check" />
+                        </svg></span>
+                    </button>
+                    <button class="s-ch" type="button" data-claim>
+                      <span class="s-ch__art"><img src="assets/home/ic-receipt.webp" alt="" width="66" height="99" /></span>
+                      <span class="s-ch__txt"><b>Reflect your money</b><span class="s-ch__rw"><span class="s-rw s-rw--tok"><img
+                              src="assets/home/token.webp" alt="" width="240" height="238" />+10</span><span class="s-rw s-rw--xp"><img
+                              src="assets/home/xp.webp" alt="" width="162" height="153" />+10</span></span></span>
+                      <span class="s-ch__go">Claim</span>
+                      <span class="s-tick" aria-hidden="true"><svg>
+                          <use href="#i-check" />
+                        </svg></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <img class="demo__verdi" src="assets/home/verdi-tokens.webp" alt="" width="720" height="632" loading="lazy" />
             </div>
           </div>
           <!-- 04 -->
@@ -574,9 +712,48 @@
                     </svg></span></span>
               </a>
             </div>
-            <div class="step-visual step-visual--shot">
-              <img class="step-visual__shot" src="assets/home/how-step-trip.webp"
-                alt="Verdi's journey screen showing him travelling, with tokens, XP and gifts" width="1200" height="1066" loading="lazy" />
+            <div class="step-visual step-visual--demo" data-demo="trip" role="group" aria-label="Try it: send Verdi on a trip">
+              <div class="bg-grid" aria-hidden="true"></div>
+              <p class="demo__prompt" data-demo-prompt aria-live="polite"><span data-text>Send Verdi on a trip</span></p>
+              <div class="phone demo__phone" aria-hidden="true">
+                <div class="phone__screen s s--mint">
+                  <span class="phone__island"></span>
+                  <div class="s-status"><b>9:41</b><span class="s-status__r"><i></i><i></i><i></i></span></div>
+                  <div class="s-head">
+                    <span class="s-vhead"><img class="s-avatar" src="assets/home/verdi-winks.webp" alt="" width="300" height="292" /><span><b>Verdi</b><small
+                          data-trip-status>Ready to go</small></span></span>
+                    <span class="s-pill"><img src="assets/home/token.webp" alt="" width="240" height="238" /><b data-tokens>20</b></span>
+                  </div>
+                  <div class="s-scene" data-scene>
+                    <img class="s-scene__room" src="assets/home/journey-room.webp" alt="" width="480" height="520" />
+                    <div class="s-scene__away">
+                      <img class="s-scene__dest" src="assets/home/dest-forest.webp" alt="" width="385" height="177" />
+                      <img class="s-scene__walker" src="assets/home/verdi-walk.webp" alt="" width="399" height="373" />
+                      <span class="s-scene__trip"><b>Whispering Forest</b><span class="s-prog"><i data-trip-prog></i></span></span>
+                    </div>
+                  </div>
+                  <div class="s-stats">
+                    <span class="s-stat"><img src="assets/companion/vault.webp" alt="" width="240" height="231" /><span>Vault<b
+                          data-vault>0/3 saved</b></span></span>
+                    <span class="s-stat"><img src="assets/home/piggy-sm.webp" alt="" width="86" height="86" /><span>Savings<b
+                          data-saved>£0.00</b></span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="rw" aria-hidden="true">
+                <span class="rw__tile rw__tile--1"><img src="assets/home/reward-cards.webp" alt="" width="78" height="58" /><span><b>Gift card</b><small>8% off</small></span></span>
+                <span class="rw__tile rw__tile--2"><img src="assets/home/reward-offer.webp" alt="" width="55" height="54" /><span><b>Promo code</b><small>15% off</small></span></span>
+                <span class="rw__tile rw__tile--3"><img src="assets/home/gift-box.webp" alt="" width="400" height="396" /><span><b>Surprise</b><small>+25 XP</small></span></span>
+              </div>
+              <div class="demo__piggy" data-piggy>
+                <img src="assets/home/piggy.webp" alt="" width="224" height="224" />
+                <span><b data-piggy-amt>£0.00</b> saved</span>
+              </div>
+              <button class="app-btn app-btn--lg demo__cta" type="button" data-trip-go>
+                <span class="app-btn__face"><span class="app-btn__surface"><span data-trip-label>Send Verdi on a trip</span><span
+                      class="demo__cost"><img src="assets/home/token.webp" alt="" width="240" height="238" />20<span
+                        class="sr-only">tokens</span></span></span></span>
+              </button>
             </div>
           </div>
         </div>
@@ -653,11 +830,10 @@
             <p class="plan__price"><span class="plan__amt">£0</span><span class="plan__per">/ month</span></p>
             <p class="plan__qual">Free to download. No card needed.</p>
             <ul class="ticks plan__ticks">
-              <li>Unlimited budgeting: monthly plan and pockets</li>
-              <li>AI chat logging</li>
-              <li>Auto-logging, 10 a month</li>
-              <li>Rewards from Verdi's trips</li>
-              <li>Saving challenges and monthly insights</li>
+              <li>Saving challenges and reward discounts</li>
+              <li>10 auto-logs, + 15 voice or receipt scans</li>
+              <li>Budget with a wallet, pockets, plans</li>
+              <li>See where your money goes with monthly insights</li>
             </ul>
             <a class="app-btn app-btn--white app-btn--lg app-btn--block js-download-choice" href="#download-options">
               <span class="app-btn__face"><span class="app-btn__surface">Download free</span></span>
@@ -675,12 +851,12 @@
                 </svg>Everything in Free, plus</span>
             </div>
             <p class="plan__price"><span class="plan__amt">£4.99</span><span class="plan__per">/ month</span></p>
-            <p class="plan__qual">Less than a coffee a week, or £4.15 / month billed yearly.</p>
+            <p class="plan__qual">or £4.15 / month if billed yearly</p>
             <ul class="ticks plan__ticks">
+              <li>Reward discounts more than 2x bigger</li>
               <li>Unlimited auto-logging, no bank sync needed</li>
-              <li>More than 2x free rates</li>
-              <li>Advanced insights: the why behind your spending</li>
-              <li>CSV export</li>
+              <li>Bill reminders, custom categories and stickers</li>
+              <li>Deeper insights on the why behind your spending</li>
             </ul>
             <a class="app-btn app-btn--exclusive app-btn--lg app-btn--block js-download-choice"
               href="#download-options">

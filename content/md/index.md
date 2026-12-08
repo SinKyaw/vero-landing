@@ -28,8 +28,8 @@ Vero makes budgeting fun, sticky and rewarding. Know what's safe to spend, hit y
 
 Building the habit is free. Vero Plus makes it smoother and more rewarding.
 
-- **Free (£0/month):** Unlimited budgeting (monthly plan and pockets), AI chat logging, auto-logging (10 a month), rewards from Verdi's trips, saving challenges and monthly insights.
-- **Vero Plus (£4.99/month, or £4.15/month billed yearly):** Everything in Free, plus unlimited auto-logging with no bank sync needed, more than 2x free reward rates, advanced insights (the why behind your spending) and CSV export. Free trial: 7 days on the monthly plan, 14 days on the yearly plan. Cancel anytime.
+- **Free (£0/month):** Saving challenges and reward discounts, 10 auto-logs plus 15 voice or receipt scans, budgeting with a wallet, pockets and plans, and monthly insights on where your money goes.
+- **Vero Plus (£4.99/month, or £4.15/month billed yearly):** Everything in Free, plus reward discounts more than 2x bigger, unlimited auto-logging with no bank sync needed, bill reminders, custom categories and stickers, and deeper insights on the why behind your spending. Free trial: 7 days on the monthly plan, 14 days on the yearly plan. Cancel anytime.
 
 Compare plans: https://verofin.uk/plans
 
