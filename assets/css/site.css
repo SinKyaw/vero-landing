@@ -462,6 +462,37 @@ html.modal-open { overflow: hidden; }
 .modal__verdi { position: absolute; top: -96px; left: 50%; width: 200px; translate: -50% 0; }
 .modal--download .store-row { margin-top: 12px; }
 
+/* ---------- Cookie consent (built by consent.js) ---------- */
+.consent {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 14px 16px 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+.consent.is-in { opacity: 1; transform: none; }
+.consent__text { flex: 1 1 240px; color: var(--ink-body); font-size: var(--fs-sm); font-weight: 600; line-height: 1.45; }
+.consent__link { color: var(--ink-accent); white-space: nowrap; }
+.consent__actions { display: flex; gap: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .consent { transform: none; transition-property: opacity; }
+}
+
 /* ---------- In-app mode ----------
    Terms, Privacy and Verdi's page also open inside the Vero app's web view,
    which has its own header. There the site chrome steps aside. */
