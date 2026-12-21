@@ -1,7 +1,10 @@
 {
   "applinks": {
     "details": [
-      { "appIDs": ["SRZH4LY44U.com.suparat.verofinance"], "components": [{ "/": "/join/*" }] }
+      {
+        "appIDs": ["SRZH4LY44U.com.suparat.verofinance"],
+        "components": [{ "/": "/join/*" }, { "/": "/weekly-summary" }]
+      }
     ]
   }
 }
