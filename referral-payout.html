@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your referral payout – Vero</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#E7FDFB" />
+  <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/vero-ui.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); background: var(--vero-tertiary); color: var(--ink); padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 440px; background: var(--surface); border-radius: var(--r-3xl);
+      padding: 32px 24px; box-shadow: 0 10px 40px rgb(6 94 83 / 12%);
+    }
+    .logo { display: block; width: 64px; height: 64px; margin: 0 auto; }
+    h1 { font-family: var(--font-display); font-weight: 400; font-synthesis: none; font-size: 1.75rem; margin: 16px 0 8px; text-align: center; }
+    .lead { margin: 0 0 24px; color: var(--ink-body); font-weight: 500; line-height: 1.5; text-align: center; }
+    label { display: block; font-weight: 700; font-size: var(--fs-sm); margin: 0 0 6px; }
+    input {
+      width: 100%; font: 600 var(--fs-base) var(--font); color: var(--ink); padding: 12px 14px;
+      border: 2px solid var(--line-strong); border-radius: var(--r-xl); background: var(--surface); margin: 0 0 16px;
+    }
+    input:focus { outline: none; border-color: var(--vero-primary); }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    .error { color: #B42318; font-weight: 600; font-size: var(--fs-sm); margin: 0 0 16px; min-height: 1em; }
+    .note { color: var(--ink-muted); font-size: var(--fs-xs); line-height: 1.5; margin: 16px 0 0; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <img class="logo" src="/assets/vero-elephant-face.png" alt="Vero" width="64" height="64" />
+
+    <section id="loading">
+      <h1>One moment…</h1>
+    </section>
+
+    <section id="form-view" class="hidden">
+      <h1>Where should we pay you?</h1>
+      <p class="lead">Your referral money goes to a UK bank account.</p>
+      <form id="form" novalidate>
+        <label for="name">Account holder name</label>
+        <input id="name" name="accountHolderName" autocomplete="name" maxlength="70" required />
+        <div class="row">
+          <div>
+            <label for="sort">Sort code</label>
+            <input id="sort" name="sortCode" inputmode="numeric" autocomplete="off" placeholder="12-34-56" maxlength="8" required />
+          </div>
+          <div>
+            <label for="acc">Account number</label>
+            <input id="acc" name="accountNumber" inputmode="numeric" autocomplete="off" placeholder="12345678" maxlength="9" required />
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="app-btn app-btn--lg app-btn--block" type="submit" id="submit">
+          <span class="app-btn__face"><span class="app-btn__surface">Send my details</span></span>
+        </button>
+      </form>
+      <p class="note">This link works once. Closes on <span id="closes"></span>.</p>
+    </section>
+
+    <section id="done" class="hidden">
+      <h1>Got it 🎉</h1>
+      <p class="lead">We'll check everything and send your money on the payout day.</p>
+    </section>
+
+    <section id="closed" class="hidden">
+      <h1>This form has closed</h1>
+      <p class="lead">The deadline for bank details has passed.</p>
+    </section>
+
+    <section id="invalid" class="hidden">
+      <h1>This link doesn't work</h1>
+      <p class="lead">Use the newest email we sent you, or contact us from the app.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var token = new URLSearchParams(location.search).get('token') || '';
+      // Keep the token out of the address bar, history and any screenshot.
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      var api = '/api/referral-payout?token=' + encodeURIComponent(token);
+      var $ = function (id) { return document.getElementById(id); };
+      var show = function (id) {
+        ['loading', 'form-view', 'done', 'closed', 'invalid'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+      };
+      var view = { OPEN: 'form-view', SUBMITTED: 'done', CLOSED: 'closed', INVALID: 'invalid' };
+      var ukDay = function (iso) {
+        // The form closes at midnight; the last day it is open is the one before.
+        var d = new Date(new Date(iso).getTime() - 1);
+        return d.toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric', calendar: 'gregory' });
+      };
+
+      fetch(api, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (s) {
+          if (s.closesAt) $('closes').textContent = ukDay(s.closesAt);
+          show(view[s.state] || 'invalid');
+        })
+        .catch(function () { show('invalid'); });
+
+      $('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var body = {
+          accountHolderName: $('name').value,
+          sortCode: $('sort').value,
+          accountNumber: $('acc').value,
+        };
+        var digits = function (s) { return s.replace(/[\s-]/g, ''); };
+        if (body.accountHolderName.trim().length < 2) return ($('error').textContent = "Enter the account holder's name.");
+        if (!/^\d{6}$/.test(digits(body.sortCode))) return ($('error').textContent = 'Enter the 6-digit sort code.');
+        if (!/^\d{8}$/.test(digits(body.accountNumber))) return ($('error').textContent = 'Enter the 8-digit account number.');
+        $('error').textContent = '';
+        $('submit').disabled = true;
+        fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+          .then(function (r) {
+            if (r.ok) return show('done');
+            if (r.status === 409 && /already/i.test(r.body.message || '')) return show('done');
+            if (r.status === 404) return show('invalid');
+            $('error').textContent = r.body.message || 'Something went wrong. Please try again.';
+            $('submit').disabled = false;
+          })
+          .catch(function () {
+            $('error').textContent = "We can't reach Vero right now. Please try again in a minute.";
+            $('submit').disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+
+</html>
