@@ -38,7 +38,6 @@ vero-landing/
 ├── index.html          # Home page
 ├── about-us.html
 ├── feedback.html       # Community feedback board (mock UI, sample data)
-├── verdi-companion.html
 ├── privacy-policy.html
 ├── terms.html          # Terms, Privacy and Verdi's page hide the site nav/footer
 │                       # inside the app's web view (or with ?embed=app)
@@ -57,7 +56,7 @@ vero-landing/
 │   │   ├── vero-ui.css  # Web port of the Vero design system (tokens, AppButton, …)
 │   │   ├── site.css     # Shared chrome: nav, page hero, CTA, testimonials, footer, dialogs
 │   │   ├── home.css     # Home page sections and app-screen mockups
-│   │   ├── pages.css    # About, Blog, Legal, Meet Verdi
+│   │   ├── pages.css    # About, Blog, Legal
 │   │   └── feedback.css # Feedback board
 │   ├── js/
 │   │   ├── site.js      # Shared: nav, dialogs, smooth scroll, reveals, pointer parallax
@@ -65,7 +64,6 @@ vero-landing/
 │   │   ├── legal.js     # "On this page" contents for legal pages
 │   │   └── feedback.js  # Feedback board (local preview sign-in)
 │   ├── home/           # Optimised webp art for the home page
-│   ├── companion/      # Images for Meet Verdi
 │   ├── appstore-download.png
 │   ├── favicon.ico
 │   ├── logo-primary.png

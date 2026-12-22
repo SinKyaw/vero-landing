@@ -30,7 +30,7 @@ large changes. Workspace rules: `../CLAUDE.md`.
   static markup and broke every post's title and canonical.
 - `middleware.js` serves Markdown for `/` to agents asking for `text/markdown` (`api/markdown.js`
   ← `content/md/index.md`).
-- `terms`, `privacy-policy` and `verdi-companion` hide the nav/footer inside the app web view (or with
+- `terms` and `privacy-policy` hide the nav/footer inside the app web view (or with
   `?embed=app`). Don't break that.
 
 ## SEO checklist for a new or renamed page

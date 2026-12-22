@@ -8,6 +8,8 @@
     { "source": "/blog.html", "destination": "/blog", "permanent": true },
     { "source": "/guides", "destination": "/blog", "permanent": true },
     { "source": "/guides.html", "destination": "/blog", "permanent": true },
+    { "source": "/verdi-companion", "destination": "/", "permanent": true },
+    { "source": "/verdi-companion.html", "destination": "/", "permanent": true },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.verofin.uk" }],

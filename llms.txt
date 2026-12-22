@@ -7,11 +7,10 @@ Vero is a mobile app for iOS and Android, made by Vero Financial Ltd. It does no
 ## Product
 
 - [Home](https://verofin.uk/): What Vero does, how it works, answers to common questions about data safety, tokens and rewards, and a savings calculator
-- [How Vero works](https://verofin.uk/#how-it-works): Budget stress-free, log expenses in seconds, take on challenges for XP and tokens, and spend tokens on Verdi's trips for real rewards
+- [How Vero works](https://verofin.uk/#how-it-works): Budget stress-free, log expenses in seconds, take on personalised challenges, and use tokens to boost your rewards
 - [Pricing](https://verofin.uk/#pricing): Vero Free and Vero Plus at a glance
 - [Savings calculator](https://verofin.uk/#savings-calculator): Estimate a year of rewards on groceries and eating out, plus the 52-week challenge
 - [Plans](https://verofin.uk/plans): Compare Vero Free and Vero Plus feature by feature: budgeting, logging, insights, rewards, customisation and export
-- [Meet Verdi](https://verofin.uk/verdi-companion): Verdi is a little elephant who grows as your money habits do. Earn tokens, fund his trips and collect rewards
 
 ## Budget management
 

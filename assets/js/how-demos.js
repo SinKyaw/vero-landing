@@ -12,11 +12,11 @@
   const T = (ms) => (reduceMotion ? 0 : ms);
   const STALE = Symbol('stale');
 
-  /* ── Shared token balance (step 3 earns, step 4 spends) ── */
+  /* ── Shared token balance (step 4 spends it) ── */
   const STARTER = 20;
-  const TRIP_COST = 20;
-  const CLAIM = 10;
-  const gbp = (n) => `£${n.toFixed(2)}`;
+  const BOOST_COST = 20;
+  const RATE_FROM = 4; // % off, placeholders until the real rates are confirmed
+  const RATE_TO = 9;
 
   const countTo = (el, from, to, ms, fmt = (n) => String(Math.round(n))) => {
     if (!el) return;
@@ -394,142 +394,68 @@
     });
   };
 
-  /* ── Step 3: claim challenge tokens ── */
+  /* ── Step 3: take a personalised challenge ── */
   const earnDemo = (root) => {
     const d = stage(root);
-    const rows = $$('[data-claim]', root);
-    const screen = $('.phone__screen', root);
-    const pill = $('[data-token-pill]', root);
-    const xpEl = $('[data-xp]', root);
-    const claimedEl = $('[data-claimed]', root);
+    const go = $('[data-challenge-go]', root);
+    const label = $('[data-challenge-label]', root);
     const verdi = $('.demo__verdi', root);
-    let xp = 40;
-    let claimed = 0;
-    let earned = 0;
 
-    const flyToken = (row) => {
-      const tok = doc.createElement('span');
-      tok.className = 'fly-tok';
-      tok.innerHTML = `<img src="assets/home/token.webp" alt="" width="240" height="238" />+${CLAIM}`;
-      screen.appendChild(tok);
-      const s = screen.getBoundingClientRect();
-      const a = $('.s-ch__go', row).getBoundingClientRect();
-      const b = pill.getBoundingClientRect();
-      const w = tok.offsetWidth;
-      const h = tok.offsetHeight;
-      const from = { x: a.left + a.width / 2 - s.left - w / 2, y: a.top - s.top - h / 2 };
-      const to = { x: b.left + b.width / 2 - s.left - w / 2, y: b.top + b.height / 2 - s.top - h / 2 };
-      const anim = tok.animate([
-        { transform: `translate(${from.x}px, ${from.y}px)`, opacity: 0 },
-        { transform: `translate(${from.x}px, ${from.y - h * 1.2}px)`, opacity: 1, offset: 0.3 },
-        { transform: `translate(${to.x}px, ${to.y}px)`, opacity: 0.2 },
-      ], { duration: T(820), easing: EASE, fill: 'forwards' });
-      anim.finished.then(() => tok.remove());
-      return anim.finished;
-    };
-
-    rows.forEach((row) => row.addEventListener('click', async () => {
-      if (row.classList.contains('is-done')) return;
-      row.classList.add('is-done');
-      row.setAttribute('aria-disabled', 'true');
-      claimed += 1;
-      earned += CLAIM;
-      claimedEl.textContent = `${claimed} of ${rows.length}`;
-      if (verdi) verdi.classList.add('is-cheer');
-      d.say(claimed === rows.length ? `+${earned} tokens earned` : 'Claim your tokens', claimed === rows.length);
-      d.showAgain(true);
-      await flyToken(row);
-      tokens.set(tokens.value + CLAIM, 360);
-      countTo(xpEl, xp, xp + CLAIM, 360);
-      xp += CLAIM;
-      pill.classList.add('is-bump');
-      setTimeout(() => {
-        pill.classList.remove('is-bump');
-        if (verdi) verdi.classList.remove('is-cheer');
-      }, T(420));
-    }));
-
-    // Starting again clears the ticks; the tokens already earned stay yours
-    d.onReset(() => {
-      rows.forEach((row) => { row.classList.remove('is-done'); row.removeAttribute('aria-disabled'); });
-      claimed = 0;
-      earned = 0;
-      claimedEl.textContent = `0 of ${rows.length}`;
-      d.say('Claim your tokens');
-    });
-  };
-
-  /* ── Step 4: send Verdi on a trip ── */
-  const tripDemo = (root) => {
-    const d = stage(root);
-    const go = $('[data-trip-go]', root);
-    const label = $('[data-trip-label]', root);
-    const status = $('[data-trip-status]', root);
-    const scene = $('[data-scene]', root);
-    const walker = $('.s-scene__walker', root);
-    const prog = $('[data-trip-prog]', root);
-    const tiles = $('.rw', root);
-    const piggy = $('[data-piggy]', root);
-    const piggyAmt = $('[data-piggy-amt]', root);
-    const savedEl = $('[data-saved]', root);
-    const vaultEl = $('[data-vault]', root);
-    const FIND = 3.6; // what each trip's finds save, for the piggy bank
-    let saved = 0;
-    let trips = 0;
-    let busy = false;
-
-    const walk = (ms) => {
-      const box = scene.getBoundingClientRect().width;
-      const w = walker.getBoundingClientRect().width;
-      return walker.animate(
-        [{ transform: `translateX(${-w}px)` }, { transform: `translateX(${box}px)` }],
-        { duration: T(ms), easing: 'linear', fill: 'forwards' },
-      ).finished;
-    };
-
-    go.addEventListener('click', async () => {
-      if (busy) return;
-      busy = true;
+    go.addEventListener('click', () => {
+      if (go.getAttribute('aria-disabled') === 'true') return;
       go.setAttribute('aria-disabled', 'true');
-      if (tokens.value < TRIP_COST) tokens.set(STARTER, 0); // skipped step 3: starter balance
-      tokens.set(tokens.value - TRIP_COST, 450);
-      tiles.classList.remove('is-in');
-      label.textContent = 'Verdi is travelling';
-      status.textContent = 'On a trip';
-      d.say('Off he goes');
+      label.textContent = 'Challenge taken';
+      if (verdi) {
+        verdi.classList.add('is-cheer');
+        setTimeout(() => verdi.classList.remove('is-cheer'), T(420));
+      }
+      d.say('You\u2019re in', true);
+      d.showAgain(true);
+    });
 
-      // He sets off, is away for a moment, then comes back
-      prog.style.transitionDuration = '0ms';
-      prog.style.width = '0%';
-      scene.classList.add('is-away');
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      prog.style.transitionDuration = `${T(1700)}ms`;
-      prog.style.width = '100%';
-      await walk(1900);
-      scene.classList.remove('is-away');
-      status.textContent = 'Back home';
-      await new Promise((r) => setTimeout(r, T(420)));
-
-      // Rewards float out around him and the piggy bank grows
-      trips += 1;
-      tiles.classList.add('is-in');
-      d.say('He brought back rewards', true);
-      await new Promise((r) => setTimeout(r, T(380)));
-      const from = saved;
-      saved = Math.round((saved + FIND) * 100) / 100;
-      countTo(piggyAmt, from, saved, 900, gbp);
-      countTo(savedEl, from, saved, 900, gbp);
-      vaultEl.textContent = `${Math.min(3, trips)}/3 saved`;
-      piggy.style.setProperty('--grow', String(Math.min(1.2, 0.8 + trips * 0.16)));
-      await new Promise((r) => setTimeout(r, T(900)));
-
-      label.textContent = 'Send Verdi again';
+    d.onReset(() => {
       go.removeAttribute('aria-disabled');
-      busy = false;
+      label.textContent = 'Take the challenge';
+      d.say('Take the challenge');
     });
   };
 
-  const demos = { wallet: walletDemo, log: logDemo, earn: earnDemo, trip: tripDemo };
+  /* ── Step 4: boost a reward with tokens ── */
+  const boostDemo = (root) => {
+    const d = stage(root);
+    const go = $('[data-boost-go]', root);
+    const label = $('[data-boost-label]', root);
+    const offer = $('[data-offer]', root);
+    const rate = $('[data-rate]', root);
+    const old = $('[data-rate-old]', root);
+    const pct = (n) => `${Math.round(n)}% off`;
+
+    go.addEventListener('click', () => {
+      if (go.getAttribute('aria-disabled') === 'true') return;
+      go.setAttribute('aria-disabled', 'true');
+      if (tokens.value < BOOST_COST) tokens.set(STARTER, 0);
+      tokens.set(tokens.value - BOOST_COST, 450);
+      label.textContent = 'Reward boosted';
+      old.hidden = false;
+      offer.classList.add('is-boosted');
+      countTo(rate, RATE_FROM, RATE_TO, 700, pct);
+      d.say(`Boosted to ${RATE_TO}% off`, true);
+      d.showAgain(true);
+    });
+
+    // Starting again hands the tokens back
+    d.onReset(() => {
+      tokens.set(tokens.value + BOOST_COST, 360);
+      go.removeAttribute('aria-disabled');
+      label.textContent = 'Boost reward';
+      old.hidden = true;
+      offer.classList.remove('is-boosted');
+      rate.textContent = pct(RATE_FROM);
+      d.say('Boost your reward');
+    });
+  };
+
+  const demos = { wallet: walletDemo, log: logDemo, earn: earnDemo, boost: boostDemo };
   $$('[data-demo]').forEach((root) => {
     const make = demos[root.dataset.demo];
     if (make) make(root);

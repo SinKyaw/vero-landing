@@ -11,7 +11,7 @@
   const MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   const doc = document;
 
-  // Same check as the inline script on terms / privacy-policy / verdi-companion.
+  // Same check as the inline script on terms / privacy-policy.
   const ua = navigator.userAgent || '';
   const social = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Twitter|Pinterest|GSA\/|CriOS|FxiOS|EdgiOS/.test(ua);
   const webview = /VeroApp/.test(ua) || (!social && (/; wv\)/.test(ua) || /(iPhone|iPad|iPod).*AppleWebKit(?!.*Safari)/.test(ua)));

@@ -66,8 +66,8 @@
     },
     {
       id: 'p6', cat: 'praise', status: 'open', votes: 77, ago: 8, author: 'Hannah P.',
-      title: 'Verdi’s trips got me through exam season',
-      body: 'Logging every coffee during revision felt pointless until I started sending Verdi on trips. I saved enough on gift card discounts to cover a night out after my last exam. Thank you!',
+      title: 'Boosted gift cards got me through exam season',
+      body: 'Logging every coffee during revision felt pointless until I started spending tokens on boosts. I saved enough on gift card discounts to cover a night out after my last exam. Thank you!',
       comments: [
         { team: true, author: 'Vero team', ago: 5, text: 'This made our day. Congrats on finishing exams, Hannah! 🐘' },
       ],
